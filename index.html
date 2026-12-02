@@ -1771,11 +1771,11 @@ button.power{color:inherit;font:inherit;text-align:left}
       var now = Math.max(0, old + delta);
       d.stock = now;
       var en = { date: new Date().toISOString(), delta: now - old, stock: now, type: delta > 0 ? 'achat' : 'prise' };
-      if (delta < 0 && HA.avail(M.E.heuresSac)) en.heures = Math.round(HA.num(M.E.heuresSac) * 100) / 100;
+      if (delta < 0 && M.HA.avail(M.E.heuresSac)) en.heures = Math.round(M.HA.num(M.E.heuresSac) * 100) / 100;
       d.historique.unshift(en);
       d.historique = d.historique.slice(0, 1500);
     }, label, function (s) { return (delta < 0 ? 'Retiré' : 'Ajouté') + ' · stock : ' + s + ' ' + plural(s); }).then(function () {
-      if (delta < 0 && P.msg && P.msg.cls === 'ok' && HA.avail(M.E.heuresSac)) { HA.optimistic(M.E.heuresSac, '0'); HA.act('input_number', 'set_value', { value: 0 }, [M.E.heuresSac]); }
+      if (delta < 0 && P.msg && P.msg.cls === 'ok' && M.HA.avail(M.E.heuresSac)) { M.HA.optimistic(M.E.heuresSac, '0'); M.HA.act('input_number', 'set_value', { value: 0 }, [M.E.heuresSac]); }
     });
   }
 
@@ -1937,7 +1937,7 @@ button.power{color:inherit;font:inherit;text-align:left}
       var pc = sh.querySelector('#p-clean');
       if (pc) pc.onclick = function () {
         if (!confirm('Remettre le compteur de nettoyage à zéro ?')) return;
-        HA.optimistic(M.E.heuresNet, '0'); HA.act('input_number', 'set_value', { value: 0 }, [M.E.heuresNet]); M.toast('Nettoyage enregistré'); show();
+        M.HA.optimistic(M.E.heuresNet, '0'); M.HA.act('input_number', 'set_value', { value: 0 }, [M.E.heuresNet]); M.toast('Nettoyage enregistré'); show();
       };
 
       sh.querySelector('#p-add').onclick = function () { move(qty); };
@@ -1953,8 +1953,8 @@ button.power{color:inherit;font:inherit;text-align:left}
   function fh(x) { return (Math.round(x * 10) / 10).toString().replace('.', ',') + ' h'; }
   function heuresBlk() {
     var E = M.E;
-    if (!HA.avail(E.heuresSac) || !HA.avail(E.heuresNet)) return '';
-    var hs = HA.num(E.heuresSac), hn = HA.num(E.heuresNet);
+    if (!M.HA.avail(E.heuresSac) || !M.HA.avail(E.heuresNet)) return '';
+    var hs = M.HA.num(E.heuresSac), hn = M.HA.num(E.heuresNet);
     var hist = (P.data && P.data.historique || []).filter(function (e) { return e.type === 'prise' && e.heures > 0 && e.delta < 0; }).slice(0, 10);
     var tot = 0, nb = 0;
     hist.forEach(function (e) { tot += e.heures; nb += Math.abs(e.delta); });
