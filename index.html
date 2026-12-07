@@ -3062,6 +3062,8 @@ button.power{color:inherit;font:inherit;text-align:left}
       h += M.tempoStrip();
       h += sapinBanner();
       h += '<button class="power" data-power aria-label="Courbe de puissance"><span class="pw-l">Puissance compteur</span><span class="pw-v">' + (pw == null ? '—' : M.fmt(pw) + ' VA') + '</span><span class="chev">' + M.icon('chevr', 18) + '</span></button>';
+    } else {
+      h += sapinBanner();
     }
 
     var poele = HA.isOn(E.poele);
