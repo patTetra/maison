@@ -1970,7 +1970,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     });
   }
 
-  var NET_H = 100;   // nettoyage tous les 100 h de chauffe
+  var NET_H = 30;   // nettoyage tous les 30 h de chauffe (alerte orange dès 80 %)
   function fh(x) { return (Math.round(x * 10) / 10).toString().replace('.', ',') + ' h'; }
   function heuresBlk() {
     var E = M.E;
@@ -1982,9 +1982,9 @@ button.power{color:inherit;font:inherit;text-align:left}
     var moy = nb ? tot / nb : null;
     var sac = '<b>' + fh(hs) + '</b> de chauffe depuis le dernier sac' + (moy ? ' <span style="opacity:.7">· un sac dure ~' + fh(moy) + '</span>' : '');
     var alerteSac = moy && hs >= moy * 0.9;
-    var reste = NET_H - hn, alerteNet = reste <= 0;
+    var reste = NET_H - hn, alerteNet = reste <= 0, bientotNet = !alerteNet && hn >= NET_H * 0.8;
     return '<div class="plast" style="margin:10px 0">' + (alerteSac ? '<div style="color:#fb923c;font-weight:700">Bientôt l\'heure d\'un nouveau sac</div>' : '') + '<div>' + sac + '</div>' +
-      '<div style="margin-top:6px' + (alerteNet ? ';color:#fb923c;font-weight:700' : '') + '">Nettoyage : <b>' + fh(hn) + '</b> / ' + NET_H + ' h' + (alerteNet ? ' · à nettoyer' : ' · encore ' + fh(reste)) + '</div>' +
+      '<div style="margin-top:6px' + (alerteNet || bientotNet ? ';color:#fb923c;font-weight:700' : '') + '">Nettoyage : <b>' + fh(hn) + '</b> / ' + NET_H + ' h' + (alerteNet ? ' · à nettoyer' + (hn > NET_H ? ' (dépassé de ' + fh(hn - NET_H) + ')' : '') : bientotNet ? ' · bientôt, encore ' + fh(reste) : ' · encore ' + fh(reste)) + '</div>' +
       '<button class="btn" id="p-clean" style="margin-top:6px">Poêle nettoyé</button></div>';
   }
 
