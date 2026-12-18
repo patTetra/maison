@@ -105,8 +105,6 @@
   .car3d{display:block; width:100%; touch-action:none; cursor:grab; -webkit-user-select:none; user-select:none;}
   .car3d:active{cursor:grabbing;}
   .carwrap.on3d > img, .carwrap.on3d > svg{display:none;}
-  .car3d-credit{display:none; text-align:center; font-size:10px; color:var(--faint); margin:-2px 0 4px;}
-  .carwrap.on3d + .car3d-credit{display:block;}
   #cable2{fill:none; stroke:var(--green); stroke-width:11; stroke-linecap:round; opacity:0; transition:opacity .4s;}
   #cable2.show{opacity:.5;}
   #cable2.show.live{opacity:1; filter:drop-shadow(0 0 14px rgba(23,213,142,.75));}
@@ -284,8 +282,6 @@
         <path id="cable" d="M893 124 C922 126 946 150 950 200 C953 245 957 290 960 322"/>
       </svg>
     </div>
-
-    <div class="car3d-credit">Modèle 3D « 2021 Tesla Model Y » par tonielpro520 (Sketchfab, CC BY 4.0)</div>
 
     <div class="quick">
       <div class="qitem">
@@ -539,15 +535,15 @@ window.Car3D = (function(){
   const VS = 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP;uniform mat4 uModel;varying vec3 vPos;varying vec3 vNor;' +
     'void main(){vec4 w=uModel*vec4(aPos,1.0);vPos=w.xyz;vNor=mat3(uModel)*aNor;gl_Position=uVP*w;}';
   const FS = 'precision mediump float;varying vec3 vPos;varying vec3 vNor;uniform vec3 uCol;uniform float uAlpha,uSpec,uRough,uMetal,uGlass,uHeat,uTime,uRefl;uniform vec3 uCam;' +
-    'vec3 env(vec3 r){float up=clamp(r.y*.5+.5,0.,1.);vec3 c=mix(vec3(.03,.034,.042),vec3(.30,.33,.40),pow(up,1.6));' +
+    'vec3 env(vec3 r){float up=clamp(r.y*.5+.5,0.,1.);vec3 c=mix(vec3(.08,.09,.11),vec3(.40,.44,.52),pow(up,1.4));' +
     'c+=vec3(1.,.97,.93)*pow(max(dot(r,normalize(vec3(.45,.85,.3))),0.),22.)*1.7+vec3(1.,.97,.93)*smoothstep(.6,.98,r.y)*smoothstep(1.2,.2,abs(r.x))*.4;' +
-    'c+=vec3(.75,.85,1.)*pow(max(dot(r,normalize(vec3(-.8,.35,-.45))),0.),16.)*1.6;' +
+    'c+=vec3(.75,.85,1.)*pow(max(dot(r,normalize(vec3(-.8,.35,-.45))),0.),16.)*1.9+vec3(.9,.95,1.)*pow(max(dot(r,normalize(vec3(.2,.3,-.9))),0.),10.)*1.2;' +
     'c+=vec3(.9)*smoothstep(.05,.0,abs(r.y-.16))*smoothstep(.1,.7,abs(r.x))*.22;return c;}' +
     'void main(){vec3 N=normalize(vNor);vec3 V=normalize(uCam-vPos);if(dot(N,V)<0.)N=-N;float nv=max(dot(N,V),0.);' +
     'float fr=.04+pow(1.-nv,4.)*(1.-.5*uRough);vec3 R=reflect(-V,N);vec3 e=env(R);' +
-    'float df=max(dot(N,normalize(vec3(.5,.9,.4))),0.)*.6+(N.y*.5+.5)*.4+.12;' +
+    'float df=max(dot(N,normalize(vec3(.5,.9,.4))),0.)*.6+(N.y*.5+.5)*.5+.25;' +
     'vec3 col=uCol*df*(1.-uMetal)+e*(uSpec*(.4+fr*2.)*(1.-uRough*.55))+e*uCol*uMetal*1.1;' +
-    'col=col/(1.+.9*col);float a=uAlpha;' +
+    'col*=1.35;col=col/(1.+.7*col);float a=uAlpha;' +
     'if(uGlass>.5){col=e*(.25+fr*2.)*.5;a=max(a,.4+fr*.6);' +
     ' if(uHeat>.01){float w=.5+.5*sin(vPos.z*2.3+vPos.x*1.4+uTime*1.2);float br=.62+.38*sin(uTime*1.96);' +
     '  vec3 g=mix(vec3(.45,.03,.06),vec3(1.,.2,.18),w*br);col=mix(col,g,uHeat*.92);a=max(a,uHeat*(.5+.2*br));}}' +
@@ -581,7 +577,7 @@ window.Car3D = (function(){
   function look(name, col, alpha){
     const n = String(name||'');
     let c = col.slice(0,3), o = { col:c, alpha:1, spec:.5, rough:.5, metal:0, glass:0 };
-    if(/Pintura/.test(n)) { o.col=[.008,.008,.01]; o.spec=.72; o.rough=.14; }
+    if(/Pintura/.test(n)) { o.col=[.012,.012,.015]; o.spec=.8; o.rough=.14; }
     else if(/Vidro/.test(n)) { o.glass=1; o.alpha=Math.max(alpha,.1); o.col=[0,0,0]; }
     else if(/Pneu/.test(n)) { o.col=[.03,.03,.032]; o.spec=.12; o.rough=.9; }
     else if(/Lanterna/.test(n)) { o.col=[.35,.02,.03]; o.spec=.9; o.rough=.2; }
@@ -589,7 +585,8 @@ window.Car3D = (function(){
     else if(/Espelhos/.test(n)) { o.col=[.01,.01,.012]; o.spec=1; o.rough=.15; }
     else if(/Vermelho/.test(n)) { o.col=[c[0]*.8,c[1]*.8,c[2]*.8]; o.spec=.6; o.rough=.3; }
     else if(/Brilho/.test(n)) { o.col=[c[0]*.9,c[1]*.9,c[2]*.9]; o.spec=.9; o.rough=.2; }
-    else if(/Plastico|Preto|Interno|Freio/.test(n)) { o.col=[c[0]*.9,c[1]*.9,c[2]*.9]; o.spec=.35; o.rough=.6; }
+    else if(/Interno/.test(n)) { o.col=[1,1,1]; o.spec=.3; o.rough=.55; }
+    else if(/Plastico|Preto|Freio/.test(n)) { o.col=[c[0]*.9,c[1]*.9,c[2]*.9]; o.spec=.35; o.rough=.6; }
     return o;
   }
 
