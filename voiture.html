@@ -101,6 +101,12 @@
   @keyframes cfBreath{0%,100%{opacity:.5}50%{opacity:.85}}
   @keyframes cfSlide{from{transform:translateX(-170px)}to{transform:translateX(120px)}}
   @media (prefers-reduced-motion:reduce){.heatfx .cf-g,.heatfx .cf-a,.heatfx .cf-b{animation:none;}}
+  /* Voiture 3D (rotation au doigt) */
+  .car3d{display:block; width:100%; touch-action:none; cursor:grab; -webkit-user-select:none; user-select:none;}
+  .car3d:active{cursor:grabbing;}
+  .carwrap.on3d > img, .carwrap.on3d > svg{display:none;}
+  .car3d-credit{display:none; text-align:center; font-size:10px; color:var(--faint); margin:-2px 0 4px;}
+  .carwrap.on3d + .car3d-credit{display:block;}
   #cable2{fill:none; stroke:var(--green); stroke-width:11; stroke-linecap:round; opacity:0; transition:opacity .4s;}
   #cable2.show{opacity:.5;}
   #cable2.show.live{opacity:1; filter:drop-shadow(0 0 14px rgba(23,213,142,.75));}
@@ -278,6 +284,8 @@
         <path id="cable" d="M893 124 C922 126 946 150 950 200 C953 245 957 290 960 322"/>
       </svg>
     </div>
+
+    <div class="car3d-credit">Modèle 3D « 2021 Tesla Model Y » par tonielpro520 (Sketchfab, CC BY 4.0)</div>
 
     <div class="quick">
       <div class="qitem">
@@ -502,6 +510,234 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// ---------- Voiture 3D (WebGL maison, sans bibliothèque) ----------
+// Modèle : « 2021 Tesla Model Y » par tonielpro520 (Sketchfab, licence CC-BY 4.0), allégé dans car.glb.
+// Rotation au doigt (360°, vue du dessus), inertie, reflet au sol, vitres rouges qui ondulent en chauffage.
+window.Car3D = (function(){
+  const box = document.querySelector('.carwrap');
+  const API = { heat(){}, cable(){}, ready:false };
+  if(!box) return API;
+  let gl = null;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'car3d';
+  try { gl = canvas.getContext('webgl', {alpha:true, antialias:true, premultipliedAlpha:true}); } catch(e){}
+  if(!gl || !gl.getExtension('OES_element_index_uint')) return API;
+
+  // ---- maths ----
+  const M4 = {
+    mul(a,b){ const o=new Float32Array(16); for(let i=0;i<4;i++)for(let j=0;j<4;j++){ let s=0; for(let k=0;k<4;k++) s+=a[k*4+j]*b[i*4+k]; o[i*4+j]=s; } return o; },
+    persp(fov,asp,n,f){ const t=1/Math.tan(fov/2), o=new Float32Array(16); o[0]=t/asp; o[5]=t; o[10]=(f+n)/(n-f); o[11]=-1; o[14]=2*f*n/(n-f); return o; },
+    look(e,c,u){ let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2]; let l=Math.hypot(zx,zy,zz); zx/=l;zy/=l;zz/=l;
+      let xx=u[1]*zz-u[2]*zy, xy=u[2]*zx-u[0]*zz, xz=u[0]*zy-u[1]*zx; l=Math.hypot(xx,xy,xz); xx/=l;xy/=l;xz/=l;
+      const yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+      return new Float32Array([xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx*e[0]+xy*e[1]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1]); },
+    flipY: new Float32Array([1,0,0,0, 0,-1,0,0, 0,0,1,0, 0,0,0,1]),
+    id: new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1])
+  };
+
+  // ---- shaders ----
+  const VS = 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP;uniform mat4 uModel;varying vec3 vPos;varying vec3 vNor;' +
+    'void main(){vec4 w=uModel*vec4(aPos,1.0);vPos=w.xyz;vNor=mat3(uModel)*aNor;gl_Position=uVP*w;}';
+  const FS = 'precision mediump float;varying vec3 vPos;varying vec3 vNor;uniform vec3 uCol;uniform float uAlpha,uSpec,uRough,uMetal,uGlass,uHeat,uTime,uRefl;uniform vec3 uCam;' +
+    'vec3 env(vec3 r){float up=clamp(r.y*.5+.5,0.,1.);vec3 c=mix(vec3(.03,.034,.042),vec3(.30,.33,.40),pow(up,1.6));' +
+    'c+=vec3(1.,.97,.93)*pow(max(dot(r,normalize(vec3(.45,.85,.3))),0.),22.)*1.7+vec3(1.,.97,.93)*smoothstep(.6,.98,r.y)*smoothstep(1.2,.2,abs(r.x))*.4;' +
+    'c+=vec3(.75,.85,1.)*pow(max(dot(r,normalize(vec3(-.8,.35,-.45))),0.),16.)*1.6;' +
+    'c+=vec3(.9)*smoothstep(.05,.0,abs(r.y-.16))*smoothstep(.1,.7,abs(r.x))*.22;return c;}' +
+    'void main(){vec3 N=normalize(vNor);vec3 V=normalize(uCam-vPos);if(dot(N,V)<0.)N=-N;float nv=max(dot(N,V),0.);' +
+    'float fr=.04+pow(1.-nv,4.)*(1.-.5*uRough);vec3 R=reflect(-V,N);vec3 e=env(R);' +
+    'float df=max(dot(N,normalize(vec3(.5,.9,.4))),0.)*.6+(N.y*.5+.5)*.4+.12;' +
+    'vec3 col=uCol*df*(1.-uMetal)+e*(uSpec*(.4+fr*2.)*(1.-uRough*.55))+e*uCol*uMetal*1.1;' +
+    'col=col/(1.+.9*col);float a=uAlpha;' +
+    'if(uGlass>.5){col=e*(.25+fr*2.)*.5;a=max(a,.4+fr*.6);' +
+    ' if(uHeat>.01){float w=.5+.5*sin(vPos.z*2.3+vPos.x*1.4+uTime*1.2);float br=.62+.38*sin(uTime*1.96);' +
+    '  vec3 g=mix(vec3(.45,.03,.06),vec3(1.,.2,.18),w*br);col=mix(col,g,uHeat*.92);a=max(a,uHeat*(.5+.2*br));}}' +
+    'if(uRefl>0.){float h=max(-vPos.y,0.);float k=uRefl*exp(-h*2.6);col*=k;a*=k;}' +
+    'gl_FragColor=vec4(col*a,a);}';
+  const FS_PREM = FS; // sortie déjà pré-multipliée (alpha=1 pour l'opaque)
+  const SH_FLAT_V = 'attribute vec3 aPos;uniform mat4 uVP;varying vec2 vUv;void main(){vUv=aPos.xz;gl_Position=uVP*vec4(aPos,1.0);}';
+  const SH_SHADOW = 'precision mediump float;varying vec2 vUv;uniform vec2 uHalf;void main(){vec2 p=vUv/uHalf;float d=length(p);float a=smoothstep(1.,.15,d)*.75;gl_FragColor=vec4(0.,0.,0.,a);}';
+  const SH_CAB_V = 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP;varying vec3 vN;varying vec3 vP;void main(){vN=aNor;vP=aPos;gl_Position=uVP*vec4(aPos,1.0);}';
+  const SH_CAB_F = 'precision mediump float;varying vec3 vN;varying vec3 vP;uniform float uLive,uTime,uPlug;void main(){float l=.55+.45*sin(uTime*5.-vP.y*9.);' +
+    'vec3 c=vec3(.09,.84,.56)*(.55+.5*max(vN.y,0.)+uLive*.5*l);float a=(.45+.55*uLive)*uPlug;gl_FragColor=vec4(c*a,a);}';
+
+  function prog(vs, fs){
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs],[gl.FRAGMENT_SHADER, fs]].forEach(function(s){
+      const sh = gl.createShader(s[0]); gl.shaderSource(sh, s[1]); gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    });
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<n;i++){ const nm = gl.getActiveUniform(p,i).name; u[nm] = gl.getUniformLocation(p,nm); }
+    return { p:p, u:u, aPos:gl.getAttribLocation(p,'aPos'), aNor:gl.getAttribLocation(p,'aNor') };
+  }
+
+  let P_CAR, P_SHADOW, P_CAB;
+  try { P_CAR = prog(VS, FS_PREM); P_SHADOW = prog(SH_FLAT_V, SH_SHADOW); P_CAB = prog(SH_CAB_V, SH_CAB_F); } catch(e){ console.warn('Car3D shaders', e); return API; }
+
+  // ---- matières (d'après le nom) ----
+  function look(name, col, alpha){
+    const n = String(name||'');
+    let c = col.slice(0,3), o = { col:c, alpha:1, spec:.5, rough:.5, metal:0, glass:0 };
+    if(/Pintura/.test(n)) { o.col=[.008,.008,.01]; o.spec=.72; o.rough=.14; }
+    else if(/Vidro/.test(n)) { o.glass=1; o.alpha=Math.max(alpha,.1); o.col=[0,0,0]; }
+    else if(/Pneu/.test(n)) { o.col=[.03,.03,.032]; o.spec=.12; o.rough=.9; }
+    else if(/Lanterna/.test(n)) { o.col=[.35,.02,.03]; o.spec=.9; o.rough=.2; }
+    else if(/Cromado|Farol|Freio_Disco/.test(n)) { o.metal=.9; o.spec=1; o.rough=.25; o.col=[c[0]*.9+.08,c[1]*.9+.08,c[2]*.9+.09]; }
+    else if(/Espelhos/.test(n)) { o.col=[.01,.01,.012]; o.spec=1; o.rough=.15; }
+    else if(/Vermelho/.test(n)) { o.col=[c[0]*.8,c[1]*.8,c[2]*.8]; o.spec=.6; o.rough=.3; }
+    else if(/Brilho/.test(n)) { o.col=[c[0]*.9,c[1]*.9,c[2]*.9]; o.spec=.9; o.rough=.2; }
+    else if(/Plastico|Preto|Interno|Freio/.test(n)) { o.col=[c[0]*.9,c[1]*.9,c[2]*.9]; o.spec=.35; o.rough=.6; }
+    return o;
+  }
+
+  // ---- chargement du modèle (GLB simplifié) ----
+  const state = { yaw: 62*Math.PI/180, pitch: 12*Math.PI/180, dist: 7.4, vyaw:0, vpitch:0, drag:false, heat:0, heatTarget:0, plug:0, plugTarget:0, live:0, liveTarget:0, time:0 };
+  let meshes = [], cable = null, ready = false, running = false, last = 0, destroyed = false;
+  function parse(buf){
+    const dv = new DataView(buf);
+    const jl = dv.getUint32(12,true);
+    const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl)));
+    const bin = 20 + jl + 8;
+    function arr(ai, T){ const a=json.accessors[ai], v=json.bufferViews[a.bufferView]; const n=a.count*({VEC3:3,SCALAR:1}[a.type]);
+      return new T(buf, bin + (v.byteOffset||0) + (a.byteOffset||0), n); }
+    const out = [];
+    json.meshes[0].primitives.forEach(function(p){
+      const m = json.materials[p.material], pm = m.pbrMetallicRoughness||{}, col = pm.baseColorFactor||[.1,.1,.1,1];
+      const ia = json.accessors[p.indices];
+      const pos = arr(p.attributes.POSITION, Float32Array), nor = arr(p.attributes.NORMAL, Float32Array);
+      const idx = ia.componentType===5123 ? arr(p.indices, Uint16Array) : arr(p.indices, Uint32Array);
+      const bp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bp); gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
+      const bn = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bn); gl.bufferData(gl.ARRAY_BUFFER,nor,gl.STATIC_DRAW);
+      const bi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+      out.push({ bp:bp, bn:bn, bi:bi, n:idx.length, type: ia.componentType, mat: look(m.name, col, col[3]) });
+    });
+    return out;
+  }
+  // câble de charge : tube le long d'une courbe de Bézier (de la prise arrière gauche au sol)
+  function makeCable(){
+    const P=[[.86,.98,-2.2],[1.15,.9,-2.5],[1.7,.45,-2.7],[2.0,.03,-2.5]];
+    const bez = function(t){ const u=1-t; return [0,1,2].map(function(k){ return u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k]; }); };
+    const N=32, S=10, R=.022, pos=[], nor=[], idx=[];
+    let prev=null;
+    for(let i=0;i<=N;i++){
+      const t=i/N, c=bez(t), c2=bez(Math.min(1,t+.01)), c1=bez(Math.max(0,t-.01));
+      let tx=c2[0]-c1[0],ty=c2[1]-c1[1],tz=c2[2]-c1[2]; const tl=Math.hypot(tx,ty,tz); tx/=tl;ty/=tl;tz/=tl;
+      let ax=0,ay=1,az=0; if(Math.abs(ty)>.9){ax=1;ay=0;}
+      let bx=ty*az-tz*ay, by=tz*ax-tx*az, bz=tx*ay-ty*ax; const bl=Math.hypot(bx,by,bz); bx/=bl;by/=bl;bz/=bl;
+      const cx=by*tz-bz*ty, cy=bz*tx-bx*tz, cz=bx*ty-by*tx;
+      for(let j=0;j<S;j++){ const a=j/S*Math.PI*2, nx=Math.cos(a)*bx+Math.sin(a)*cx, ny=Math.cos(a)*by+Math.sin(a)*cy, nz=Math.cos(a)*bz+Math.sin(a)*cz;
+        pos.push(c[0]+nx*R,c[1]+ny*R,c[2]+nz*R); nor.push(nx,ny,nz); }
+    }
+    for(let i=0;i<N;i++) for(let j=0;j<S;j++){ const a=i*S+j, b=i*S+(j+1)%S, c=(i+1)*S+j, d=(i+1)*S+(j+1)%S; idx.push(a,b,c, b,d,c); }
+    const bp=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bp); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pos),gl.STATIC_DRAW);
+    const bn=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bn); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(nor),gl.STATIC_DRAW);
+    const bi=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+    return { bp:bp, bn:bn, bi:bi, n:idx.length };
+  }
+  const shadowBuf = (function(){ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,0,-1, 1,0,-1, 1,0,1, -1,0,-1, 1,0,1, -1,0,1]),gl.STATIC_DRAW); return b; })();
+
+  // ---- dessin ----
+  function bindMesh(pr, m){
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.bp); gl.enableVertexAttribArray(pr.aPos); gl.vertexAttribPointer(pr.aPos,3,gl.FLOAT,false,0,0);
+    if(pr.aNor>=0){ gl.bindBuffer(gl.ARRAY_BUFFER,m.bn); gl.enableVertexAttribArray(pr.aNor); gl.vertexAttribPointer(pr.aNor,3,gl.FLOAT,false,0,0); }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.bi);
+  }
+  function draw(){
+    const W = canvas.width, H = canvas.height; if(!W||!H) return;
+    gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const tgt=[0,.78,-.05], cp=Math.cos(state.pitch), dist=state.dist+3.4*Math.pow(Math.sin(state.pitch),2);
+    const eye=[tgt[0]+dist*cp*Math.sin(state.yaw), tgt[1]+dist*Math.sin(state.pitch), tgt[2]+dist*cp*Math.cos(state.yaw)];
+    const VP = M4.mul(M4.persp(26*Math.PI/180, W/H, .5, 60), M4.look(eye,tgt,[0,1,0]));
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    // ombre douce
+    gl.useProgram(P_SHADOW.p); gl.uniformMatrix4fv(P_SHADOW.u.uVP,false,M4.mul(VP,new Float32Array([2.5,0,0,0, 0,1,0,0, 0,0,3.4,0, 0,.002,0,1])));
+    gl.uniform2f(P_SHADOW.u.uHalf,1,1);
+    gl.depthMask(false); gl.bindBuffer(gl.ARRAY_BUFFER,shadowBuf); gl.enableVertexAttribArray(P_SHADOW.aPos); gl.vertexAttribPointer(P_SHADOW.aPos,3,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.TRIANGLES,0,6); gl.depthMask(true);
+    // voiture (reflet puis réel)
+    gl.useProgram(P_CAR.p); gl.uniformMatrix4fv(P_CAR.u.uVP,false,VP); gl.uniform3fv(P_CAR.u.uCam,eye); gl.uniform1f(P_CAR.u.uTime,state.time); gl.uniform1f(P_CAR.u.uHeat,state.heat);
+    [true,false].forEach(function(refl){
+      gl.uniformMatrix4fv(P_CAR.u.uModel,false,refl?M4.flipY:M4.id); gl.uniform1f(P_CAR.u.uRefl,refl?.42:0);
+      gl.frontFace(refl?gl.CW:gl.CCW);
+      for(let pass=0;pass<2;pass++){
+        gl.depthMask(pass===0);
+        meshes.forEach(function(m){
+          const g=m.mat.glass>.5; if((pass===0)===g) return; if(refl&&g) return;
+          bindMesh(P_CAR,m);
+          gl.uniform3fv(P_CAR.u.uCol,m.mat.col); gl.uniform1f(P_CAR.u.uAlpha,g?m.mat.alpha:1); gl.uniform1f(P_CAR.u.uSpec,m.mat.spec);
+          gl.uniform1f(P_CAR.u.uRough,m.mat.rough); gl.uniform1f(P_CAR.u.uMetal,m.mat.metal); gl.uniform1f(P_CAR.u.uGlass,m.mat.glass);
+          gl.drawElements(gl.TRIANGLES,m.n,m.type,0);
+        });
+      }
+      gl.depthMask(true);
+    });
+    gl.frontFace(gl.CCW);
+    // câble de charge
+    if(cable && state.plug>.01){
+      gl.useProgram(P_CAB.p); gl.uniformMatrix4fv(P_CAB.u.uVP,false,VP); gl.uniform1f(P_CAB.u.uLive,state.live); gl.uniform1f(P_CAB.u.uTime,state.time); gl.uniform1f(P_CAB.u.uPlug,state.plug);
+      bindMesh(P_CAB,cable); gl.drawElements(gl.TRIANGLES,cable.n,gl.UNSIGNED_SHORT,0);
+    }
+  }
+  function frame(t){
+    running = false; if(destroyed) return;
+    const dt = Math.min(.05, (t - (last||t)) / 1000); last = t; state.time += dt;
+    let busy = false;
+    if(!state.drag){
+      if(Math.abs(state.vyaw)>1e-4 || Math.abs(state.vpitch)>1e-4){
+        state.yaw += state.vyaw; state.pitch = Math.max(-.02, Math.min(Math.PI/2-.01, state.pitch + state.vpitch));
+        state.vyaw *= .94; state.vpitch *= .94; busy = true;
+      } else { state.vyaw = state.vpitch = 0; }
+    }
+    const k = 1 - Math.exp(-dt*3);
+    ['heat','plug','live'].forEach(function(n){ const d = state[n+'Target'] - state[n]; if(Math.abs(d)>.002){ state[n] += d*k; busy = true; } else state[n] = state[n+'Target']; });
+    if(state.heat>.01 || state.live>.01) busy = true;
+    draw();
+    if(busy || state.drag) request(state.heat>.01 && !state.drag && !busy ? 33 : 0);
+  }
+  function request(){ if(running || destroyed || !ready) return; running = true; requestAnimationFrame(frame); }
+
+  // ---- doigt : rotation 360° + vue du dessus ----
+  let lx=0, ly=0, lt=0;
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointerdown', function(e){ state.drag=true; lx=e.clientX; ly=e.clientY; lt=performance.now(); state.vyaw=state.vpitch=0; try{ canvas.setPointerCapture(e.pointerId); }catch(_){ } request(); });
+  canvas.addEventListener('pointermove', function(e){
+    if(!state.drag) return;
+    const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    const s = .0105;
+    state.yaw -= dx*s; state.pitch = Math.max(-.02, Math.min(Math.PI/2-.01, state.pitch + dy*s));
+    state.vyaw = -dx*s; state.vpitch = dy*s; lt=performance.now(); request();
+  });
+  function end(){ if(!state.drag) return; state.drag=false; if(performance.now()-lt>90){ state.vyaw=state.vpitch=0; } request(); }
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('dblclick', function(){ state.yaw=62*Math.PI/180; state.pitch=12*Math.PI/180; request(); });
+
+  function size(){
+    const w = box.clientWidth, h = Math.round(w*0.7), dpr = Math.min(window.devicePixelRatio||1, 2);
+    canvas.style.height = h + 'px';
+    const bw = Math.round(w*dpr), bh = Math.round(h*dpr);
+    if(canvas.width!==bw || canvas.height!==bh){ canvas.width=bw; canvas.height=bh; }
+    if(ready) draw();
+  }
+  if(window.ResizeObserver) new ResizeObserver(size).observe(box); else window.addEventListener('resize', size);
+
+  box.insertBefore(canvas, box.firstChild);
+  fetch('car.glb').then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function(buf){
+    meshes = parse(buf); cable = makeCable(); ready = true; API.ready = true;
+    box.classList.add('on3d'); size(); draw(); request();
+  }).catch(function(e){ console.warn('Car3D : modèle indisponible, photo conservée', e); });
+
+  API.heat = function(on){ state.heatTarget = on ? 1 : 0; request(); };
+  API.cable = function(plugged, charging){ state.plugTarget = plugged ? 1 : 0; state.liveTarget = charging ? 1 : 0; request(); };
+  API.state = state; API.draw = draw;
+  return API;
+})();
+
+</script>
+<script>
 const $ = id => document.getElementById(id);
 
 const ENT = {
@@ -575,6 +811,7 @@ function paintReached(){
   // Vitres rouges animées quand la voiture chauffe
   const heating = climateOn && (/heat/i.test(hvacAction) || (!/cool|heat/i.test(hvacAction) && !isNaN(lastInside) && lastInside < climateTargetTemp));
   const cw = document.querySelector('.carwrap'); if(cw) cw.classList.toggle('heat', heating);
+  if(window.Car3D) Car3D.heat(heating);
 }
 let lastChargeText = '';
 
@@ -786,6 +1023,7 @@ async function refreshStatus(){
       $(id).classList.toggle('live', charging);
     });
     $('qCharge').classList.toggle('on', plugged);
+    if(window.Car3D) Car3D.cable(plugged, charging);
   }
   if(lockS){
     const v = String(lockS.state).toLowerCase();
