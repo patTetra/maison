@@ -466,6 +466,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     sapin: 'switch.salon_sapin',
     heuresSac: 'input_number.poele_heures_sac',
     heuresNet: 'input_number.poele_heures_nettoyage',
+    nettPrevu: 'input_datetime.poele_nettoyage_prevu',
     absent: 'input_boolean.mode_absent',
     tempAbsent: 'input_number.temp_absent',
     consigne: 'input_number.temp_desiree_direct',
@@ -1796,7 +1797,7 @@ button.power{color:inherit;font:inherit;text-align:left}
       d.historique.unshift(en);
       d.historique = d.historique.slice(0, 1500);
     }, label, function (s) { return (delta < 0 ? 'Retiré' : 'Ajouté') + ' · stock : ' + s + ' ' + plural(s); }).then(function () {
-      if (delta < 0 && P.msg && P.msg.cls === 'ok' && M.HA.avail(M.E.heuresSac)) { M.HA.optimistic(M.E.heuresSac, '0'); M.HA.act('input_number', 'set_value', { value: 0 }, [M.E.heuresSac]); }
+      if (delta < 0 && P.msg && P.msg.cls === 'ok' && M.HA.avail(M.E.heuresSac)) { M.HA.optimistic(M.E.heuresSac, '0'); M.HA.act('input_number', 'set_value', { entity_id: M.E.heuresSac, value: 0 }, [M.E.heuresSac]); }
     });
   }
 
@@ -1957,10 +1958,35 @@ button.power{color:inherit;font:inherit;text-align:left}
       sh.querySelector('#p-take').onclick = function () { move(-qty); };
       var pc = sh.querySelector('#p-clean');
       if (pc) pc.onclick = function () {
-        if (!confirm('Remettre le compteur de nettoyage à zéro ?')) return;
-        M.HA.optimistic(M.E.heuresNet, '0'); M.HA.act('input_number', 'set_value', { value: 0 }, [M.E.heuresNet]); M.toast('Nettoyage enregistré'); show();
+        if (!confirm('Remettre le compteur de nettoyage à zéro' + (M.HA.isOn(M.E.maintenance) ? ' et sortir le poêle de maintenance' : '') + ' ?')) return;
+        M.HA.optimistic(M.E.heuresNet, '0'); M.HA.act('input_number', 'set_value', { entity_id: M.E.heuresNet, value: 0 }, [M.E.heuresNet]); if (M.HA.isOn(M.E.maintenance)) { M.HA.optimistic(M.E.maintenance, 'off'); M.HA.act('input_boolean', 'turn_off', { entity_id: M.E.maintenance }, [M.E.maintenance]); }
+        if (M.HA.avail(M.E.nettPrevu) && nettPrevuDate()) { M.HA.optimistic(M.E.nettPrevu, '2000-01-01 00:00:00'); M.HA.act('input_datetime', 'set_datetime', { entity_id: M.E.nettPrevu, datetime: '2000-01-01 00:00:00' }, [M.E.nettPrevu]); }
+        M.toast('Nettoyage enregistré'); show();
       };
 
+      var pns = sh.querySelector('#p-nset');
+      if (pns) pns.onclick = function () {
+        var v = sh.querySelector('#p-ndate').value;
+        var d = v ? new Date(v) : null;
+        if (!d || isNaN(d) || d <= new Date()) { M.toast('Choisis une date à venir'); return; }
+        var p = function (n) { return (n < 10 ? '0' : '') + n; };
+        var str = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':00';
+        M.HA.optimistic(M.E.nettPrevu, str);
+        M.HA.act('input_datetime', 'set_datetime', { entity_id: M.E.nettPrevu, datetime: str }, [M.E.nettPrevu]);
+        if (d.getTime() - Date.now() < 2 * 3600000) {
+          M.HA.optimistic(M.E.maintenance, 'on');
+          M.HA.act('input_boolean', 'turn_on', { entity_id: M.E.maintenance }, [M.E.maintenance]);
+          M.HA.act('switch', 'turn_off', { entity_id: M.E.poele }, [M.E.poele]);
+          M.toast('Nettoyage programmé · poêle en maintenance maintenant');
+        } else M.toast('Nettoyage programmé');
+        show();
+      };
+      var pnc = sh.querySelector('#p-nclear');
+      if (pnc) pnc.onclick = function () {
+        M.HA.optimistic(M.E.nettPrevu, '2000-01-01 00:00:00');
+        M.HA.act('input_datetime', 'set_datetime', { entity_id: M.E.nettPrevu, datetime: '2000-01-01 00:00:00' }, [M.E.nettPrevu]);
+        M.toast('Programmation annulée'); show();
+      };
       sh.querySelector('#p-add').onclick = function () { move(qty); };
       sh.querySelector('#p-setb').onclick = function () {
         var n = parseInt(sh.querySelector('#p-set').value, 10);
@@ -1972,6 +1998,31 @@ button.power{color:inherit;font:inherit;text-align:left}
 
   var NET_H = 30;   // nettoyage tous les 30 h de chauffe (alerte orange dès 80 %)
   function fh(x) { return (Math.round(x * 10) / 10).toString().replace('.', ',') + ' h'; }
+  // Nettoyage programmé : le poêle passe en maintenance 2 h avant (automatisation HA)
+  function nettPrevuDate() {
+    var v = M.HA.store && M.E.nettPrevu ? (M.HA.store[M.E.nettPrevu] || {}).state : null;
+    if (!v || v === 'unknown' || v === 'unavailable') return null;
+    var d = new Date(v.replace(' ', 'T'));
+    return isNaN(d) || d.getFullYear() < 2020 ? null : d;
+  }
+  function nettProg() {
+    if (!M.HA.avail(M.E.nettPrevu)) return '';
+    var d = nettPrevuDate(), now = new Date();
+    if (d && d > now) {
+      var j = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }), h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      var m = new Date(d.getTime() - 2 * 3600000);
+      return '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)"><div>Nettoyage programmé : <b>' + j + ' à ' + h + '</b></div>' +
+        '<div style="opacity:.7;margin-top:2px">' + (m > now ? 'Maintenance dès ' + m.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' (2 h avant, pour refroidir)' : 'Poêle en maintenance (refroidissement)') + '</div>' +
+        '<button class="btn" id="p-nclear" style="margin-top:6px">Annuler la programmation</button></div>';
+    }
+    var def = new Date(); def.setHours(17, 30, 0, 0); if (def < now) def.setDate(def.getDate() + 1);
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var dv = def.getFullYear() + '-' + pad(def.getMonth() + 1) + '-' + pad(def.getDate()) + 'T' + pad(def.getHours()) + ':' + pad(def.getMinutes());
+    return '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)"><div>Programmer un nettoyage <span style="opacity:.7">(maintenance 2 h avant)</span></div>' +
+      '<input class="inp" id="p-ndate" type="datetime-local" value="' + dv + '" style="margin-top:6px">' +
+      '<button class="btn" id="p-nset" style="margin-top:6px">Programmer</button></div>';
+  }
+
   function heuresBlk() {
     var E = M.E;
     if (!M.HA.avail(E.heuresSac) || !M.HA.avail(E.heuresNet)) return '';
@@ -1985,7 +2036,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     var reste = NET_H - hn, alerteNet = reste <= 0, bientotNet = !alerteNet && hn >= NET_H * 0.8;
     return '<div class="plast" style="margin:10px 0">' + (alerteSac ? '<div style="color:#fb923c;font-weight:700">Bientôt l\'heure d\'un nouveau sac</div>' : '') + '<div>' + sac + '</div>' +
       '<div style="margin-top:6px' + (alerteNet || bientotNet ? ';color:#fb923c;font-weight:700' : '') + '">Nettoyage : <b>' + fh(hn) + '</b> / ' + NET_H + ' h' + (alerteNet ? ' · à nettoyer' + (hn > NET_H ? ' (dépassé de ' + fh(hn - NET_H) + ')' : '') : bientotNet ? ' · bientôt, encore ' + fh(reste) : ' · encore ' + fh(reste)) + '</div>' +
-      '<button class="btn" id="p-clean" style="margin-top:6px">Poêle nettoyé</button></div>';
+      '<button class="btn" id="p-clean" style="margin-top:6px">Poêle nettoyé</button>' + nettProg() + '</div>';
   }
 
 
