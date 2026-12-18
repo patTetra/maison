@@ -3818,6 +3818,26 @@ button.power{color:inherit;font:inherit;text-align:left}
 
     M.go(HA.configured() ? 'accueil' : 'reglages');
     HA.connect();
+
+    // Raccourcis du widget iPhone : https://pattetra.github.io/maison/#do=ext_on | ext_off | ext_toggle | tv_on | tv_off | tv_toggle
+    (function () {
+      var m = /[#&]do=([a-z_]+)/.exec(location.hash || '');
+      var cmd = m && m[1], dev = cmd && cmd.split('_')[0], act = cmd && cmd.split('_')[1];
+      var D = {
+        ext: { domain: 'light', main: M.E.lumExt, ids: [M.E.lumExt].concat((M.LIGHTS_OUT || []).map(function (l) { return l.entity; }).filter(function (e) { return e !== M.E.lumExt && e.indexOf('floodlight') < 0; })), nom: 'Éclairage extérieur', on: 'allumé', off: 'éteint' },
+        tv: { domain: 'switch', main: M.E.tv, ids: [M.E.tv], nom: 'TV', on: 'allumée', off: 'éteinte' }
+      }[dev];
+      if (!D || ['on', 'off', 'toggle'].indexOf(act) < 0) return;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* rien */ }
+      if (!HA.configured()) { M.toast('Renseigne d\'abord Home Assistant dans les réglages'); return; }
+      (async function () {
+        try {
+          if (act === 'toggle') { await HA.refresh(D.ids); act = D.ids.some(function (e) { return HA.isOn(e); }) ? 'off' : 'on'; }
+          await HA.act(D.domain, act === 'on' ? 'turn_on' : 'turn_off', { entity_id: D.main }, D.ids);
+          M.toast(D.nom + ' ' + (act === 'on' ? D.on : D.off));
+        } catch (err) { M.toast('Action impossible : ' + err.message); }
+      })();
+    })();
     M.school.load();
     M.loadAgenda(false);
     M.planning.load(false);
