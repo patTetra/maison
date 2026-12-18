@@ -417,7 +417,7 @@ button.power{color:inherit;font:inherit;text-align:left}
 .carfx .cf-g{animation:cfBreath 3.2s ease-in-out infinite}
 .carfx .cf-a{animation:cfSlide 6.4s ease-in-out infinite alternate}
 .carfx .cf-b{animation:cfSlide 4.1s ease-in-out infinite alternate-reverse}
-@keyframes cfBreath{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes cfBreath{0%,100%{opacity:.5}50%{opacity:.85}}
 @keyframes cfSlide{from{transform:translateX(-170px)}to{transform:translateX(120px)}}
 @media (prefers-reduced-motion:reduce){.carfx .cf-g,.carfx .cf-a,.carfx .cf-b{animation:none}}
 .tile.hot{background:rgba(255,90,82,.14);border-color:rgba(255,90,82,.6)}.tile.hot .tile-top>svg:first-child,.tile.hot .tile-val{color:var(--danger)}
@@ -2976,8 +2976,8 @@ button.power{color:inherit;font:inherit;text-align:left}
   // Voiture qui chauffe : la vitre de l'habitacle luit en rouge, avec une lueur qui ondule (comme l'appli Tesla)
   function carFx() {
     var P = '<polygon points="352,88 392,52 540,26 532,108 384,114"/><polygon points="560,28 718,40 724,94 556,104"/><polygon points="724,44 788,62 775,84 726,92"/>';
-    return '<div class="carfx"><svg viewBox="0 0 960 362" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6e0912"/><stop offset=".5" stop-color="#ff3a3a"/><stop offset="1" stop-color="#8a0f18"/></linearGradient>' +
-      '<radialGradient id="cfr"><stop offset="0" stop-color="#ff7a5a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3a3a" stop-opacity="0"/></radialGradient><clipPath id="cfc">' + P + '</clipPath></defs>' +
+    return '<div class="carfx"><svg viewBox="0 0 960 362" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4f060d"/><stop offset=".5" stop-color="#c8212b"/><stop offset="1" stop-color="#5e0a12"/></linearGradient>' +
+      '<radialGradient id="cfr"><stop offset="0" stop-color="#ff6a4a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3a3a" stop-opacity="0"/></radialGradient><clipPath id="cfc">' + P + '</clipPath></defs>' +
       '<g class="cf-g" clip-path="url(#cfc)"><rect class="cf-a" x="-300" y="0" width="1500" height="362" fill="url(#cfg)"/><ellipse class="cf-b" cx="480" cy="70" rx="170" ry="80" fill="url(#cfr)"/></g></svg></div>';
   }
   function carFxWrap(h) {
