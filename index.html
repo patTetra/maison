@@ -613,6 +613,8 @@ button.power{color:inherit;font:inherit;text-align:left}
   const all = [];
   Object.keys(E).forEach(function (k) { if (k !== 'calendar' && k !== 'planning' && E[k]) all.push(E[k]); });
   DAYS.concat(TEMPO, DOORS, LIGHTS_IN, LIGHTS_OUT).forEach(function (x) { all.push(x.entity); });
+  // Réglages de la veille Vinted (onglet Vinted)
+  ['input_text.vinted_marque', 'input_text.vinted_mots_cles', 'input_text.vinted_types', 'input_text.vinted_tailles', 'input_number.vinted_prix_max', 'input_select.vinted_etat', 'input_select.vinted_categorie'].forEach(function (e) { all.push(e); });
   const ALL_ENTITIES = all.filter(function (v, i) { return all.indexOf(v) === i; });
 
   M.E = E;
