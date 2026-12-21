@@ -468,6 +468,8 @@ button.power{color:inherit;font:inherit;text-align:left}
     ssidPatrick: 'sensor.iphone_15_pro_de_patrick_2_ssid',
     ferie: 'calendar.jours_feries_et_autres_fetes_en_france',
     poubelleSortie: 'input_boolean.poubelle_sortie',
+    alarme: 'input_boolean.alarme_maison',
+    porte: 'binary_sensor.lumi_cn_lumi_158d0001ab3e4e_aq2_contact_state_p_2_1',
     salonTemp: 'sensor.bthome_sensor_cb2e_temperature',
     power: 'sensor.lixee_zlinky_tic_puissance_apparente',
     powerMax: 'input_number.seuil_puissance_max',
@@ -4197,5 +4199,95 @@ button.power{color:inherit;font:inherit;text-align:left}
 })(window.M = window.M || {});
 
 </script>
+<script>
+// Alarme maison : pastille bouclier + gros pavé numérique (désarmement avec code vérifié par Home Assistant)
+(function (M) {
+  'use strict';
+  var HA = M.HA, E = M.E;
+  var tab = /tablette/i.test(location.pathname) || window.innerWidth >= 900;
+  var code = '', busy = false, open = false, msg = '', shake = false, seenDoor = false;
+  function armed() { return HA.s(E.alarme) === 'on'; }
+  function porte() { return HA.s(E.porte) === 'on'; }
+  var CSS = '#alm{position:fixed;z-index:66;left:' + (tab ? '22px' : '12px') + ';bottom:calc(env(safe-area-inset-bottom,0px) + ' + (tab ? '92px' : '84px') + ');width:' + (tab ? '84px' : '52px') + ';height:' + (tab ? '84px' : '52px') + ';border-radius:50%;border:2px solid var(--accent-line,#22d3ee66);background:var(--card2,#17303b);color:var(--muted,#8aa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4);padding:0;cursor:pointer}' +
+    '#alm svg{width:55%;height:55%}#alm.on{background:#b91c1c;border-color:#fecaca;color:#fff}' +
+    '#almp{position:fixed;inset:0;z-index:90;background:rgba(5,10,18,.88);display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+    '#almp .bx{width:min(94vw,' + (tab ? '620px' : '380px') + ');max-height:96vh;display:flex;flex-direction:column;align-items:center;gap:' + (tab ? '16px' : '14px') + ';color:var(--text,#e6edf7);position:relative}' +
+    '#almp .ti{font-size:' + (tab ? '38px' : '24px') + ';font-weight:800;text-align:center}#almp .ti.on{color:#fca5a5}' +
+    '#almp .su{font-size:' + (tab ? '24px' : '15px') + ';color:var(--muted,#8aa);min-height:1.3em;text-align:center}#almp .su.err{color:#fca5a5;font-weight:700}' +
+    '#almp .dots{display:flex;gap:' + (tab ? '26px' : '18px') + ';height:' + (tab ? '34px' : '24px') + '}#almp .dots.sh{animation:almsh .4s}' +
+    '#almp .dots i{width:' + (tab ? '30px' : '22px') + ';height:' + (tab ? '30px' : '22px') + ';border-radius:50%;border:3px solid var(--accent,#22d3ee);box-sizing:border-box}#almp .dots i.f{background:var(--accent,#22d3ee)}' +
+    '#almp .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:' + (tab ? '18px' : '12px') + ';width:100%}' +
+    '#almp .pad button{height:' + (tab ? '96px' : '76px') + ';border-radius:' + (tab ? '28px' : '20px') + ';border:1px solid var(--accent-line,#22d3ee66);background:var(--card2,#17303b);color:var(--text,#e6edf7);font:inherit;font-size:' + (tab ? '46px' : '34px') + ';font-weight:700;touch-action:manipulation}' +
+    '#almp .pad button:active{background:var(--accent,#22d3ee);color:#042}#almp .pad button.s{font-size:' + (tab ? '30px' : '20px') + ';color:var(--muted,#8aa)}' +
+    '#almp .arm{border:0;border-radius:99px;padding:' + (tab ? '22px 44px' : '14px 28px') + ';font:inherit;font-weight:800;font-size:' + (tab ? '32px' : '19px') + ';background:var(--accent,#22d3ee);color:#042}' +
+    '#almp .cl{position:fixed;top:' + (tab ? '18px' : '14px') + ';right:' + (tab ? '24px' : '14px') + ';border:0;background:transparent;color:var(--muted,#8aa);font-size:' + (tab ? '48px' : '34px') + ';padding:6px 12px}' +
+    '@keyframes almsh{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}';
+  var SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+  function host() {
+    var el = document.getElementById('alm');
+    if (!el) {
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      el = document.createElement('button'); el.id = 'alm'; el.type = 'button'; el.setAttribute('aria-label', 'Alarme'); el.innerHTML = SHIELD; document.body.appendChild(el);
+      el.addEventListener('click', function () { open = true; code = ''; msg = ''; paint(); });
+    }
+    return el;
+  }
+  function panel() {
+    var p = document.getElementById('almp');
+    if (p) return p;
+    p = document.createElement('div'); p.id = 'almp';
+    p.addEventListener('click', function (ev) {
+      var k = ev.target.closest('[data-k]'), a = ev.target.closest('[data-arm]');
+      if (ev.target.closest('[data-cl]') || ev.target === p) { open = false; code = ''; paint(); return; }
+      if (a) { try { HA.optimistic(E.alarme, 'on'); } catch (e) { /* ignore */ } HA.act('input_boolean', 'turn_on', { entity_id: E.alarme }, [E.alarme]).catch(function () {}); open = false; paint(); return; }
+      if (k) key(k.getAttribute('data-k'));
+    });
+    document.body.appendChild(p);
+    return p;
+  }
+  function key(k) {
+    if (busy) return;
+    if (k === 'c') { code = ''; msg = ''; }
+    else if (k === 'b') code = code.slice(0, -1);
+    else if (code.length < 4) code += k;
+    if (code.length === 4) { send(); return; }
+    paint();
+  }
+  function send() {
+    busy = true; var c = code; msg = 'Vérification…'; paint();
+    HA.act('script', 'alarme_desarmer_code', { code: c }, [E.alarme]).catch(function () { msg = 'Erreur de connexion'; });
+    setTimeout(function () {
+      busy = false; code = '';
+      if (armed()) { msg = 'Code incorrect'; shake = true; } else { msg = ''; open = false; }
+      paint(); shake = false;
+    }, 1500);
+  }
+  function paint() {
+    var b = host(), on = armed(), alerte = on && porte();
+    b.className = on ? 'on' : '';
+    if (alerte && !seenDoor) { seenDoor = true; open = true; code = ''; msg = ''; }   // porte ouverte alarme armée : le pavé s'ouvre tout seul
+    if (!alerte) seenDoor = false;
+    var p = document.getElementById('almp');
+    if (!open) { if (p) p.remove(); return; }
+    p = panel();
+    var h = '<div class="bx"><button class="cl" data-cl="1" aria-label="Fermer">×</button>' +
+      '<div class="ti' + (on ? ' on' : '') + '">' + (on ? (alerte ? 'Porte ouverte : saisis le code' : 'Alarme armée') : 'Alarme désarmée') + '</div>' +
+      '<div class="su' + (msg === 'Code incorrect' || msg === 'Erreur de connexion' ? ' err' : '') + '">' + (msg || (on ? 'Code à 4 chiffres pour désarmer' : '')) + '</div>';
+    if (on) {
+      h += '<div class="dots' + (shake ? ' sh' : '') + '">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i < code.length ? 'f' : '') + '"></i>'; }).join('') + '</div><div class="pad">';
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (n) { h += '<button type="button" data-k="' + n + '">' + n + '</button>'; });
+      h += '<button type="button" class="s" data-k="c">Effacer</button><button type="button" data-k="0">0</button><button type="button" class="s" data-k="b">⌫</button></div>';
+    } else {
+      h += '<button class="arm" data-arm="1">Armer l\'alarme</button>';
+    }
+    h += '</div>';
+    if (p.getAttribute('data-h') !== h) { p.innerHTML = h; p.setAttribute('data-h', h); }
+  }
+  HA.onChange(paint);
+  setInterval(paint, 1500);
+  paint();
+})(window.M = window.M || {});
+</script>
+
 </body>
 </html>
