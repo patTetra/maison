@@ -4028,7 +4028,7 @@ button.power{color:inherit;font:inherit;text-align:left}
       t.forEach(function (x) {
         if (!x || x.type !== 'Timer' || x.status !== 'ON') return;
         var fin = Number(x.triggerTime); if (!fin) return;
-        out.push({ fin: fin, duree: Number(x.originalDurationInMillis) || 0, piece: NOMS[piece] || piece, label: x.timerLabel || '' });
+        out.push({ fin: fin, duree: Number(x.originalDurationInMillis) || 0, piece: NOMS[piece] || piece, dev: piece, label: x.timerLabel || '' });
       });
     });
     return out.sort(function (p, q) { return p.fin - q.fin; });
@@ -4043,6 +4043,24 @@ button.power{color:inherit;font:inherit;text-align:left}
     if (!ms) return '';
     if (m >= 60) return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) : '');
     return m ? m + ' min' : Math.round(ms / 1000) + ' s';
+  }
+  var MP = { 'Alexa cuis': 'media_player.alexa_cuis', 'Echo Show': 'media_player.echo_show' };   // enceintes qui reçoivent l'ordre d'annulation
+  function parole(ms) {
+    var s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60, o = [];
+    if (h) o.push(h + (h > 1 ? ' heures' : ' heure'));
+    if (m) o.push(m + (m > 1 ? ' minutes' : ' minute'));
+    if (r) o.push(r + (r > 1 ? ' secondes' : ' seconde'));
+    return o.join(' et ');
+  }
+  function annuler(k) {
+    var l = list(), x = null, n = 0;
+    l.forEach(function (t) { if (key(t) === k) x = t; });
+    if (!x || !MP[x.dev]) return;
+    l.forEach(function (t) { if (t.dev === x.dev) n++; });
+    var txt = n > 1 && x.duree ? 'annule le minuteur de ' + parole(x.duree) : 'annule le minuteur';
+    done[k] = 1; paint();
+    HA.act('media_player', 'play_media', { entity_id: MP[x.dev], media_content_type: 'custom', media_content_id: txt }, []).catch(function () { done[k] = 0; paint(); });
+    setTimeout(function () { done[k] = 0; }, 120000);   // si Alexa l'affiche encore au bout de 2 min, il réapparaît
   }
   function name(x) { return (x.label ? x.label : 'Minuteur'); }
   function badge(p) { var c = COL[p] || '#22d3ee'; return '<span style="display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:middle;background:' + c + '33;color:' + c + '">' + esc(p || '') + '</span>'; }
@@ -4079,6 +4097,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     '#alx .at .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent,#22d3ee);transition:width 1s linear}' +
     '#alx .at.end{background:#7f1d1d;border-color:#ef4444;animation:alxf 1s infinite}#alx .at.end .tm{color:#fff;font-size:' + (tab ? '64px' : '26px') + '}' +
     '#alx .at button{pointer-events:auto;flex:none;border:0;border-radius:14px;padding:' + (tab ? '16px 28px' : '10px 16px') + ';font:inherit;font-weight:800;font-size:' + (tab ? '22px' : '15px') + ';background:#fff;color:#7f1d1d}' +
+    '#alx .at button.x{pointer-events:auto;flex:none;border:1px solid var(--muted,#8aa);border-radius:14px;padding:' + (tab ? '14px 24px' : '8px 14px') + ';font:inherit;font-weight:700;font-size:' + (tab ? '22px' : '14px') + ';background:transparent;color:var(--text,#e6edf7)}' +
     '@keyframes alxf{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.0),0 10px 30px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 8px rgba(239,68,68,.45),0 10px 30px rgba(0,0,0,.45)}}';
   function host() {
     var el = document.getElementById('alx');
@@ -4086,6 +4105,7 @@ button.power{color:inherit;font:inherit;text-align:left}
       var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
       el = document.createElement('div'); el.id = 'alx'; document.body.appendChild(el);
       el.addEventListener('click', function (ev) {
+      var cx = ev.target.closest('[data-alx-x]'); if (cx) { annuler(cx.getAttribute('data-alx-x')); return; }
       if (ev.target.closest('[data-alx-ok]')) { if (ringing) done[ringing.k] = 1; stopRing(); paint(); } });
     }
     return el;
@@ -4097,7 +4117,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     }
     list().filter(function (x) { return !done[key(x)] && !(ringing && key(x) === ringing.k); }).forEach(function (x, i) {
       var rest = x.fin - now, pct = x.duree ? Math.max(0, Math.min(100, rest / x.duree * 100)) : 0;
-      h += '<div class="at' + (i ? ' sm' : '') + '" style="border-color:' + (COL[x.piece] || '#22d3ee') + '88"><div class="tm">' + fmt(rest) + '</div><div class="who"><div class="nm">' + esc(name(x)) + badge(x.piece) + '</div><div class="du">' + (x.duree ? 'Minuteur de ' + esc(dur(x.duree)) : '') + '</div></div>' + (x.duree ? '<div class="bar" style="width:' + pct + '%"></div>' : '') + '</div>';
+      h += '<div class="at' + (i ? ' sm' : '') + '" style="border-color:' + (COL[x.piece] || '#22d3ee') + '88"><div class="tm">' + fmt(rest) + '</div><div class="who"><div class="nm">' + esc(name(x)) + badge(x.piece) + '</div><div class="du">' + (x.duree ? 'Minuteur de ' + esc(dur(x.duree)) : '') + '</div></div><button class="x" data-alx-x="' + esc(key(x)) + '">Annuler</button>' + (x.duree ? '<div class="bar" style="width:' + pct + '%"></div>' : '') + '</div>';
     });
     var el = host();
     if (el.innerHTML !== h) el.innerHTML = h;
