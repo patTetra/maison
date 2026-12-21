@@ -4008,24 +4008,30 @@ button.power{color:inherit;font:inherit;text-align:left}
   'use strict';
   var HA = M.HA, E = M.E, tab = /tablette/i.test(location.pathname) || window.innerWidth >= 900;
   var done = {}, ringing = null, beepT = null, audio = null, lastSeen = {};
+  // Capteurs « Prochain minuteur » des appareils Alexa (lus directement, Echo Show compris)
+  var ALEXA = ['alexa_cuis', 'alexa_manon', 'chalet', 'chambre_parents', 'echo_show', 'fire_chambre_may', 'fire_chambre_parentale', 'leal_2eme_fire_stick', 'salle_de_bain'].map(function (d) { return 'sensor.' + d + '_la_prochaine_fois'; });
+  var EXCLURE = ['Alexa Manon'];   // appareils dont les minuteurs ne s'affichent pas (nom Alexa d'origine)
+  var NOMS = { 'Alexa cuis': 'Cuisine', 'Echo Show': 'Salon' };   // nom affiché à la place du nom de l'appareil
+  ALEXA.forEach(function (e) { if (M.ALL_ENTITIES.indexOf(e) < 0) M.ALL_ENTITIES.push(e); });
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var WIFI = ['routeur2', 'livebox'];
-  var SSID = { p: 'sensor.iphone_15_pro_de_patrick_2_ssid' };   // seul l'iPhone de Patrick pour l'instant
   var COL = { Cuisine: '#f59e0b', Salon: '#a78bfa' };
-  function who() { try { return localStorage.getItem('alx_qui') || ''; } catch (e) { return ''; } }
-  function chez() {                       // tablette : toujours ; téléphone : seulement sur le Wi-Fi de la maison
-    if (tab) return true;
-    var w = who(); if (!w) return true;
-    if (!SSID[w]) return false;           // autre personne : pas d'alerte pour l'instant
-    var o = HA.store[SSID[w]];
-    if (!o) return true;                  // capteur introuvable : on n'empêche pas l'alerte
-    var ss = String(o.state || '').toLowerCase(); return WIFI.some(function (n) { return ss.indexOf(n) === 0; });
-  }
+  function chez() { return tab || (M.cfg && M.cfg.profile !== 'gaelle'); }   // affiché sur le profil de Patrick uniquement, où qu'il soit
   function list() {
     if (!chez()) return [];
-    var o = HA.store[E.minuteurs], a = o && o.attributes, t = a && a.timers;
-    return Array.isArray(t) ? t.filter(function (x) { return x && typeof x.fin === 'number'; }) : [];
+    var out = [];
+    ALEXA.forEach(function (id) {
+      var o = HA.store[id], a = o && o.attributes, t = a && a.sorted_active;
+      if (!Array.isArray(t)) return;
+      var piece = String(a.friendly_name || id).replace(/ Prochain minuteur$/, '');
+      if (EXCLURE.indexOf(piece) >= 0) return;
+      t.forEach(function (x) {
+        if (!x || x.type !== 'Timer' || x.status !== 'ON') return;
+        var fin = Number(x.triggerTime); if (!fin) return;
+        out.push({ fin: fin, duree: Number(x.originalDurationInMillis) || 0, piece: NOMS[piece] || piece, label: x.timerLabel || '' });
+      });
+    });
+    return out.sort(function (p, q) { return p.fin - q.fin; });
   }
   function key(x) { return x.id || (x.piece + '|' + x.fin); }
   function fmt(ms) {
@@ -4064,14 +4070,14 @@ button.power{color:inherit;font:inherit;text-align:left}
   }
 
   // ---- Affichage
-  var CSS = '#alx{position:fixed;z-index:70;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);width:min(94vw,' + (tab ? '760px' : '440px') + ');display:flex;flex-direction:column;gap:8px;pointer-events:none}' +
+  var CSS = '#alx{position:fixed;z-index:70;left:50%;' + (tab ? 'transform:translate(-50%,-50%);top:50%' : 'transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px)') + ';width:min(94vw,' + (tab ? '980px' : '440px') + ');display:flex;flex-direction:column;gap:' + (tab ? '16px' : '8px') + ';pointer-events:none}' +
     '#alx .at{pointer-events:auto;border-radius:' + (tab ? '24px' : '18px') + ';padding:' + (tab ? '18px 26px' : '12px 16px') + ';background:var(--card2,#17303b);border:1px solid var(--accent-line,#22d3ee66);box-shadow:0 10px 30px rgba(0,0,0,.45);color:var(--text,#e6edf7);display:flex;align-items:center;gap:' + (tab ? '22px' : '14px') + ';position:relative;overflow:hidden}' +
-    '#alx .at .tm{font-family:var(--ft,inherit);font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent,#22d3ee);line-height:1;font-size:' + (tab ? '84px' : '38px') + '}' +
-    '#alx .at.sm .tm{font-size:' + (tab ? '40px' : '26px') + '}' +
+    '#alx .at .tm{font-family:var(--ft,inherit);font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent,#22d3ee);line-height:1;font-size:' + (tab ? '168px' : '48px') + '}' +
+    '#alx .at.sm .tm{font-size:' + (tab ? '84px' : '30px') + '}' +
     '#alx .at .who{flex:1;min-width:0}#alx .at .nm{font-size:' + (tab ? '26px' : '16px') + ';font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '#alx .at .du{font-size:' + (tab ? '16px' : '12px') + ';color:var(--muted,#8aa);margin-top:2px}' +
+    '#alx .at .du{font-size:' + (tab ? '24px' : '12px') + ';color:var(--muted,#8aa);margin-top:2px}' +
     '#alx .at .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent,#22d3ee);transition:width 1s linear}' +
-    '#alx .at.end{background:#7f1d1d;border-color:#ef4444;animation:alxf 1s infinite}#alx .at.end .tm{color:#fff;font-size:' + (tab ? '48px' : '26px') + '}' +
+    '#alx .at.end{background:#7f1d1d;border-color:#ef4444;animation:alxf 1s infinite}#alx .at.end .tm{color:#fff;font-size:' + (tab ? '64px' : '26px') + '}' +
     '#alx .at button{pointer-events:auto;flex:none;border:0;border-radius:14px;padding:' + (tab ? '16px 28px' : '10px 16px') + ';font:inherit;font-weight:800;font-size:' + (tab ? '22px' : '15px') + ';background:#fff;color:#7f1d1d}' +
     '@keyframes alxf{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.0),0 10px 30px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 8px rgba(239,68,68,.45),0 10px 30px rgba(0,0,0,.45)}}';
   function host() {
@@ -4079,7 +4085,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     if (!el) {
       var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
       el = document.createElement('div'); el.id = 'alx'; document.body.appendChild(el);
-      el.addEventListener('click', function (ev) { var q = ev.target.closest('[data-alx-qui]'); if (q) { try { localStorage.setItem('alx_qui', q.getAttribute('data-alx-qui')); } catch (e) { /* ignore */ } paint(); return; }
+      el.addEventListener('click', function (ev) {
       if (ev.target.closest('[data-alx-ok]')) { if (ringing) done[ringing.k] = 1; stopRing(); paint(); } });
     }
     return el;
@@ -4093,9 +4099,6 @@ button.power{color:inherit;font:inherit;text-align:left}
       var rest = x.fin - now, pct = x.duree ? Math.max(0, Math.min(100, rest / x.duree * 100)) : 0;
       h += '<div class="at' + (i ? ' sm' : '') + '" style="border-color:' + (COL[x.piece] || '#22d3ee') + '88"><div class="tm">' + fmt(rest) + '</div><div class="who"><div class="nm">' + esc(name(x)) + badge(x.piece) + '</div><div class="du">' + (x.duree ? 'Minuteur de ' + esc(dur(x.duree)) : '') + '</div></div>' + (x.duree ? '<div class="bar" style="width:' + pct + '%"></div>' : '') + '</div>';
     });
-    if (!tab && !who() && (HA.store[E.minuteurs] && (HA.store[E.minuteurs].attributes.timers || []).length)) {
-      h = '<div class="at" style="flex-direction:column;align-items:stretch;gap:10px"><div class="nm">Ce téléphone est à…</div><div style="display:flex;gap:10px"><button data-alx-qui="p" style="background:#22d3ee;color:#042">Patrick</button><button data-alx-qui="g" style="background:#22d3ee;color:#042">Autre</button></div></div>' + h;
-    }
     var el = host();
     if (el.innerHTML !== h) el.innerHTML = h;
   }
