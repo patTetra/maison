@@ -2710,6 +2710,100 @@
    ],
    "notes": "",
    "maj": 1798030058881
+  },
+  {
+   "id": "rmy04pthl",
+   "titre": "Blanquette de saint Jacques pour 6 personnes",
+   "cat": "Plats",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 24,
+     "u": "",
+     "n": "coquilles Saint-Jacques"
+    },
+    {
+     "q": 12,
+     "u": "",
+     "n": "crevettes roses (grosses)"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "échalotes"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "carottes"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "courgettes moyennes"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "blancs de poireau"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "navets (moyens)"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "n": "brins d’aneth"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "fumet de poisson"
+    },
+    {
+     "q": 20,
+     "u": "cl",
+     "n": "crème"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Poivre blanc"
+    },
+    {
+     "q": 25,
+     "u": "cl",
+     "n": "vin blanc sec"
+    },
+    {
+     "q": 25,
+     "u": "cl",
+     "n": "eau"
+    },
+    {
+     "q": 20,
+     "u": "g",
+     "n": "beurre (+ 15 g pour les Saint-Jacques)"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Sel"
+    }
+   ],
+   "etapes": [
+    "La veille de la préparation, mettre les coquilles Saint-Jacques dans un grand récipient. Les recouvrir de lait et les placer au frais. Le lendemain, les égoutter à l’aide d’une passoire.",
+    "Décortiquer les crevettes en enlevant la tête et le fil noir. Les nettoyer sous l’eau courante.",
+    "Émincer les poireaux et les échalotes pelées. Les faire suer 5 minutes avec le beurre dans une sauteuse sur feu doux. Ensuite, ajouter le fumet de poisson. Bien mélanger et laisser étuver 5 minutes à couvert. Verser 25 cl de vin et la même quantité d’eau. Laisser mijoter à découvert pendant environ 20 minutes.",
+    "Découper tous les légumes en lanières (navets, carottes et courgettes). Les faire cuire à la vapeur pendant 5 minutes.",
+    "Faire cuire également les coquilles Saint-Jacques, une minute par face, avec 15 g de beurre fondu. Saler et poivrer.",
+    "Verser la crème dans le fumet et laisser cuire 5 minutes. Ajuster l’assaisonnement. Ajouter les coquilles Saint-Jacques, ainsi que les légumes et les crevettes. Laisser mijoter le tout pendant environ 5 minutes. Servir la blanquette de Saint-Jacques après l’avoir saupoudrée d’aneth."
+   ],
+   "notes": "",
+   "maj": 1798030132618
   }
  ],
  "courses": {
