@@ -1981,6 +1981,76 @@
    "notes": "",
    "maj": 1798028466094,
    "suppr": true
+  },
+  {
+   "id": "rmy03rara",
+   "titre": "L'île flottante Etchebest",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour l’île"
+    },
+    {
+     "q": 5,
+     "u": "",
+     "n": "oeufs"
+    },
+    {
+     "q": 20,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour la crème anglaise"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 25,
+     "u": "cl",
+     "n": "lait"
+    },
+    {
+     "q": 25,
+     "u": "cl",
+     "n": "crème liquide"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "cuil. à café de vanille naturelle en poudre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour la caramel"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 3,
+     "u": "cl",
+     "n": "eau"
+    }
+   ],
+   "etapes": [
+    "Four à 180",
+    "Cuisson en bain marie 8 a 10 minutes selon la hauteur des blancs."
+   ],
+   "notes": "",
+   "maj": 1798028522038
   }
  ],
  "courses": {
