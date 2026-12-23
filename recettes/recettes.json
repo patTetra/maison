@@ -2378,6 +2378,68 @@
    ],
    "notes": "",
    "maj": 1798029763447
+  },
+  {
+   "id": "rmy04j36t",
+   "titre": "Tarte gorgonzola et de lardons de bacon",
+   "cat": "Plats",
+   "base": 1,
+   "unite": "gâteau",
+   "ing": [
+    {
+     "q": 280,
+     "u": "",
+     "n": "grammes de Pommes de terre"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "pâte brisée"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "oeufs"
+    },
+    {
+     "q": 200,
+     "u": "",
+     "n": "grammes de crème fraîche liquide"
+    },
+    {
+     "q": 2,
+     "u": "pincée",
+     "n": "sel"
+    },
+    {
+     "q": 2,
+     "u": "pincée",
+     "n": "poivre"
+    },
+    {
+     "q": 300,
+     "u": "",
+     "n": "grammes de lardons de bacon"
+    },
+    {
+     "q": 150,
+     "u": "",
+     "n": "grammes de Gorgonzola"
+    }
+   ],
+   "etapes": [
+    "Préchauffer le four à 180°C",
+    "Mettre 1 pâte brisée dans le moule",
+    "Piquer le fond à l’aide d’une fourchette",
+    "Mettre dans le four pendant 10 min à 180°",
+    "Repartir les rondelles de pommes de terre sur le fond de tarte précuit",
+    "Ajouter 2 oeufs,200 grammes de crèmes fraîches liquide,2 pincées de sel et 2 pincées de poivre",
+    "Mettre 300 grammes de lardons de bacon sur les rondelles de pommes de terre",
+    "Mettre 150 grammes de gorgonzola coupés en petits morceaux sur les lardons de bacon",
+    "Mettre dans le four pendant 35 min à 180°C. Adapter la durée de cuisson en fonction de votre four"
+   ],
+   "notes": "",
+   "maj": 1798029818597
   }
  ],
  "courses": {
