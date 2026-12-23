@@ -1979,13 +1979,14 @@
     "Versez dans des coupes individuelles et mettez au réfrigérateur minimum 3 h."
    ],
    "notes": "",
-   "maj": 1798028406654
+   "maj": 1798028466094,
+   "suppr": true
   }
  ],
  "courses": {
   "liste": {},
   "coche": [],
   "libre": [],
-  "maj": 0
+  "maj": 1798028466096
  }
 }
