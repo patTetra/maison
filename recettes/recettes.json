@@ -2149,6 +2149,96 @@
    ],
    "notes": "",
    "maj": 1798028665250
+  },
+  {
+   "id": "rmy03vxqh",
+   "titre": "Crumble aux 2 pommes, farine complète et graines de pavot",
+   "cat": "Desserts",
+   "base": 6,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 600,
+     "u": "g",
+     "n": "pommes jaunes (Golden)"
+    },
+    {
+     "q": 600,
+     "u": "g",
+     "n": "pommes vertes (Granny Smith)"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "sucre de canne en poudre"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "citrons verts bien juteux"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "bâton de cannelle"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "petite cuiller à café de gingembre en poudre"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "gousse de vanille"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "grosse noix de beurre pour le moule"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour la pâte à crumble"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "n": "beurre doux coupé en dés à température ambiante"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "n": "beurre demi-sel coupé en dés à température ambiante"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "farine complète"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "sucre de canne en poudre"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "n": "cuillers à soupe de graines de pavot bleu"
+    }
+   ],
+   "etapes": [
+    "Commencer par s’occuper de la marinade et des pommes.",
+    "Dans un saladier, presser le jus de 2 citrons verts. Ajouter un bâton de cannelle coupé en 2 ou 3 morceaux, la gousse de vanille fendue et grattée, la poudre de gingembre et le sucre de canne en poudre. Bien mélanger.",
+    "Éplucher les pommes, les couper en 4, ôter le cœur garni de pépins et découper chaque quartier en morceaux d’environ 3 à 5 mm de large. C’est précis. Pas en dés, ni en tranches comme pour une tarte, en morceaux assez fins pour que les pommes s’imprègnent bien de la marinade et qu’ensuite, à la cuisson, elles deviennent parfaitement fondantes en assez peu de temps. Mélanger les pommes au fur et à mesure avec la marinade, bien les imprégner à chaque fois que vous en rajoutez. Une fois toutes les pommes épluchées, coupées et mélangées, couvrir le saladier et laisser mariner le temps de préparer la pâte.",
+    "Préchauffer le four à 200° à chaleur tournante et beurrer très généreusement le moule. En général, je prends un plat à gratin.",
+    "Pour le crumble, mélanger du bout des doigts le beurre et la farine dans un grand saladier. Verser le sucre roux et les graines de pavot et continuer d’effriter entre les doigts jusqu’à obtention d’une pâte bien sablonneuse. Réserver au réfrigérateur environ 1/2 heure.",
+    "Prélever les morceaux de pommes marinés à l’aide d’une écumoire et les disposer dans le plat beurré. Ôter la cannelle de la marinade et verser le jus parfumé sur les pommes. Enfourner pour 20 à  25 mn. Ressortir ensuite le plat du four en prenant soin de ne pas se brûler et bien répartir la pâte à crumble sur toute la surface des pommes. Enfourner de nouveau pour 15 à 20 minutes puis passer sous le grill 5 à 10 minutes afin d’obtenir un crumble bien doré et un peu caramélisé.",
+    "Déguster chaud ou tiède, de préférence avec une crème liquide entière, par exemple,  ou mieux encore, de la crème fouettée maison…"
+   ],
+   "notes": "",
+   "maj": 1798028738442
   }
  ],
  "courses": {
