@@ -1476,9 +1476,9 @@
   }
  ],
  "courses": {
-  "maj": 0,
   "liste": {},
   "coche": [],
-  "libre": []
+  "libre": [],
+  "maj": 0
  }
 }
