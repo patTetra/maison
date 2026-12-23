@@ -2292,6 +2292,60 @@
    ],
    "notes": "",
    "maj": 1798028785013
+  },
+  {
+   "id": "rmy04f6kn",
+   "titre": "Sablés au beurre",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 125,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": 160,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "oeufs"
+    },
+    {
+     "q": 450,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Zeste d’1 citron"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "levure chimique"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sel"
+    }
+   ],
+   "etapes": [
+    "1.- Mélanger le sucre et le beurre à température ambiante, le zeste de citron, le sel et les oeufs. Ajouter la farine et la levure et mélanger jusqu’à l’obtention d’une pâte homogène. Il n’est pas nécessaire de trop pétrir.",
+    "2.- Placer la pâte dans un récipient et la recouvrir d’un film transparent. Conservez-la au réfrigérateur pendant une demi-heure. Il est important d’utiliser un beurre ordinaire et non de la margarine ou une autre version de beurre à tartiner. Si le beurre ne durcit pas, la pâte reste molle et il est très difficile de la travailler.",
+    "3.- Saupoudrer le plan de travail avec un peu de farine. prendre une portion de pâte et l’étaler avec le rouleau à pâtisserie jusqu’à obtenir une couche mince d’environ 4 à 6 mm.",
+    "4.- Coupez les biscuits avec l’emporte-pièce de votre choix.",
+    "5.- Placer les biscuits séparés les uns des autres dans le plateau du four, sur du papier sulfurisé et cuire au four pendant 10 minutes à 180ºC. Nous ne devrions pas les laisser brunir car ils brûlent immédiatement et prennent un goût amer. Je préfère les blancs. Rappelez-vous que chaque four a sa température, donc baissez la température si elle est devenue dorée avant dix minutes. Les premiers biscuits sont toujours le test et vous verrez l’heure et la température dont vous avez besoin pour les prochains.",
+    "4.- Une fois cuits, retirez-les du four et, en faisant attention de ne pas vous brûler, placez-les sur une grille pour les refroidir. Une fois froid, vous pouvez les garder dans une boîte en fer et les réserver en parfait état pendant plus d’un mois."
+   ],
+   "notes": "",
+   "maj": 1798029636359
   }
  ],
  "courses": {
