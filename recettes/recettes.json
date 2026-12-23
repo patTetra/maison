@@ -791,47 +791,6 @@
    "notes": ""
   },
   {
-   "id": "sauce-beurre-poisson",
-   "titre": "Sauce au beurre pour poisson",
-   "cat": "Autres",
-   "base": 2,
-   "unite": "pers.",
-   "maj": 1,
-   "ing": [
-    {
-     "q": 40,
-     "u": "g",
-     "n": "beurre"
-    },
-    {
-     "q": 10,
-     "u": "cl",
-     "n": "crème fraîche"
-    },
-    {
-     "q": 1,
-     "u": "",
-     "n": "échalote"
-    },
-    {
-     "q": 0.5,
-     "u": "",
-     "n": "citron (2 c. à soupe de jus)"
-    },
-    {
-     "q": 0.5,
-     "u": "",
-     "n": "verre de vin blanc"
-    }
-   ],
-   "etapes": [
-    "Coupez finement l'échalote.",
-    "Dans une casserole, à feu doux, faites suer l'échalote avec le vin blanc et le jus de citron. Laissez un peu évaporer.",
-    "Au moment de servir, faites fondre le beurre dans la sauce, puis délayez avec la crème fraîche."
-   ],
-   "notes": "La réduction peut se préparer un peu à l'avance, pendant la cuisson du poisson par exemple."
-  },
-  {
    "id": "buche-framboises",
    "titre": "Bûche de Noël aux framboises",
    "cat": "Desserts",
@@ -1576,6 +1535,47 @@
     "Faites cuire environ 25 min à 220 °C."
    ],
    "notes": "Pour un plat en métal de 23 × 33 cm."
+  },
+  {
+   "id": "sauce-beurre-poisson",
+   "titre": "Sauce au beurre pour poisson",
+   "cat": "Plats",
+   "base": 2,
+   "unite": "pers.",
+   "maj": 1798027326027,
+   "ing": [
+    {
+     "q": 40,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": 10,
+     "u": "cl",
+     "n": "crème fraîche"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "échalote"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "n": "citron (2 c. à soupe de jus)"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "n": "verre de vin blanc"
+    }
+   ],
+   "etapes": [
+    "Coupez finement l'échalote.",
+    "Dans une casserole, à feu doux, faites suer l'échalote avec le vin blanc et le jus de citron. Laissez un peu évaporer.",
+    "Au moment de servir, faites fondre le beurre dans la sauce, puis délayez avec la crème fraîche."
+   ],
+   "notes": "La réduction peut se préparer un peu à l'avance, pendant la cuisson du poisson par exemple."
   }
  ],
  "courses": {
