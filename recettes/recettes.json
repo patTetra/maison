@@ -2440,6 +2440,86 @@
    ],
    "notes": "",
    "maj": 1798029818597
+  },
+  {
+   "id": "rmy04kneq",
+   "titre": "Filet mignon de porc aux poires et au miel",
+   "cat": "Plats",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 700,
+     "u": "g",
+     "n": "filet mignon"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "poires"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "huile d'olive"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "miel"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "thym"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Poivre, sel"
+    },
+    {
+     "q": 10,
+     "u": "cl",
+     "n": "vin blanc"
+    },
+    {
+     "q": 10,
+     "u": "cl",
+     "n": "eau"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "moutarde à l' ancienne"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "jus de citron"
+    },
+    {
+     "q": 10,
+     "u": "g",
+     "n": "beurre"
+    }
+   ],
+   "etapes": [
+    "Coupez le filet mignon en tranches de 3/4cm.",
+    "Enduisez les d'huile d' olive, de poivre, de thym.",
+    "Laissez mariner 30 min au frigo.",
+    "Épluchez les poires, épépinez -les, arrosez de jus de citron.",
+    "Beurrez une poêle. Saisissez les tranches de chaque côté .",
+    "Ajoutez les poires, et faites les dorer. Réservez.",
+    "Versez le miel sur la viande, et laissez caraméliser.",
+    "Ajoutez le vin blanc, et faites réduire de moitié.",
+    "Versez l'eau, et laissez encore réduire.",
+    "Ajoutez la moutarde.",
+    "Posez les poires sur la préparation, sans remuer.",
+    "Laissez mijoter à feu doux 10 min."
+   ],
+   "notes": "",
+   "maj": 1798029891458
   }
  ],
  "courses": {
