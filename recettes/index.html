@@ -276,6 +276,16 @@ function partage(){
 }
 
 /* ---------- réglages ---------- */
+const FONDS=[['Automatique',''],['Crème','#faf6f0'],['Blanc','#ffffff'],['Rose','#fbe9ec'],['Vert d’eau','#e3f1ec'],['Bleu ciel','#e4eef8'],['Jaune paille','#fbf3d5'],['Bleu nuit','#141c2e'],['Noir','#0e0e0e']];
+function couleurFond(c){
+  const st=document.documentElement.style,v=['--fond','--carte','--texte','--gris','--trait','--accent'];
+  if(!c){v.forEach(k=>st.removeProperty(k));return}
+  const n=parseInt(c.slice(1),16),sombre=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<140;
+  const vals=[c,`color-mix(in srgb,${c},#fff ${sombre?8:60}%)`,sombre?'#f3f0ec':'#2b211c',sombre?'#aeb0b8':'#75685f',`color-mix(in srgb,${c},${sombre?'#fff':'#000'} ${sombre?18:11}%)`,sombre?'#e07a55':'#a4472a'];
+  v.forEach((k,i)=>st.setProperty(k,vals[i]));
+}
+function choisirFond(c){ecrire('fond',c);couleurFond(c)}
+couleurFond(lire('fond',''));
 function vReglages(){
   const d=depot()||{owner:'',repo:'',chemin:'recettes.json'};
   $('#vue').innerHTML=`<h1>Réglages</h1><p>Pour synchroniser l'iPhone et la tablette, collez votre jeton GitHub sur chaque appareil. Il reste sur l'appareil.</p>
@@ -283,7 +293,10 @@ function vReglages(){
   <label>Compte GitHub</label><input id="o" value="${esc(d.owner)}" autocapitalize="off">
   <label>Dépôt</label><input id="r" value="${esc(d.repo)}" autocapitalize="off">
   <label>Chemin du fichier</label><input id="ch" value="${esc(d.chemin)}" autocapitalize="off">
-  <div class="rang"><button class="p" onclick="reglages()">Enregistrer et synchroniser</button></div><p class="gris" id="etat">${esc(etat)}</p>`;
+  <div class="rang"><button class="p" onclick="reglages()">Enregistrer et synchroniser</button></div><p class="gris" id="etat">${esc(etat)}</p>
+  <h2>Couleur de fond</h2>
+  <div class="rang">${FONDS.map(([n,c])=>`<button style="${c?`background:${c};color:${parseInt(c.slice(1,3),16)<100?'#fff':'#222'}`:''}" onclick="choisirFond('${c}')">${n}</button>`).join('')}</div>
+  <label>Ou votre propre couleur</label><input type="color" value="${lire('fond','')||'#faf6f0'}" oninput="choisirFond(this.value)" style="height:48px;padding:4px">`;
 }
 function reglages(){
   ecrire('jeton',$('#j').value.trim());
