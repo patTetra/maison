@@ -2520,6 +2520,156 @@
    ],
    "notes": "",
    "maj": 1798029891458
+  },
+  {
+   "id": "rmy04lwxy",
+   "titre": "bavarois cassis citron",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# génoise"
+    },
+    {
+     "q": 35,
+     "u": "g",
+     "n": "maïzena"
+    },
+    {
+     "q": 55,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "oeufs"
+    },
+    {
+     "q": 75,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 0.5,
+     "u": "sachet",
+     "n": "levure chimique"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "suce vanillé."
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "cas d'huile"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "cas de lait"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour la mousse cassis"
+    },
+    {
+     "q": 350,
+     "u": "g",
+     "n": "cassis ( purée surgelées pour moi achetée en magasin spécialisé)"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "le jus d'1/2  citron"
+    },
+    {
+     "q": 6,
+     "u": "feuille",
+     "n": "gélatine"
+    },
+    {
+     "q": 35,
+     "u": "cl",
+     "n": "crème liquide entière"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour la mousse au citron"
+    },
+    {
+     "q": 450,
+     "u": "g",
+     "n": "fromage blanc (20% pour moi, mais 0% possible)"
+    },
+    {
+     "q": 25,
+     "u": "cl",
+     "n": "crème entière très froide"
+    },
+    {
+     "q": 110,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "jus de citron"
+    },
+    {
+     "q": 5,
+     "u": "feuille",
+     "n": "gélatine"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Génoise:"
+    }
+   ],
+   "etapes": [
+    "j'ai utilisé mon tapis de cuisson Lekué trouvé chez KOOKIT , mais vous pouvez utiliser un lèche frite recouvert de papier sulfurisé.",
+    "Séparer les blancs des jaunes. Monter les blancs en neige très ferme et les mettre de côté.",
+    "Dans un saladier, travailler les jaunes et le sucre jusqu'à ce que le mélange blanchisse.",
+    "Ajouter la farine, la maïzena, la levure et le sucre vanillé, le lait et l'huile.. Bien mélanger.",
+    "Incorporer délicatement les blancs.",
+    "Disposer du papier sulfurisé sur une plaque rectangulaire (on peut utiliser la lèchefrite du four).",
+    "Verser la préparation et bien la répartir sur toute la plaque.",
+    "Cuire à four chaud (TH 7, 210 °c) pendant 8 à 10 minutes.",
+    "Démouler.",
+    "Avec votre cercle à pâtisserie découper un cercle de génoise pour le fond du gateau.",
+    "Préparation de la mousse au cassis:",
+    "Mettre le bol et les fouet du robot au congélateur, ainsi que la crème 1/2 h avant de l'utiliser.",
+    "(Si vous utilisez du cassis surgelé entier : le faire décongeler, le faire cuire avec une partie du sucre puis les mixer finement.)",
+    "Faire ramollir les feuilles de gélatine dans de l'eau froide.",
+    "Chauffer la purée de cassis dans une casserole avec le sucre et le jus de citron.",
+    "Retirer du feu, essorer les feuilles de gélatine et les incorporer à la pulpe chaude, bien mélanger au fouet pour que les feuilles fondent; Laisser refroidir.",
+    "Monter la crème en chantilly et y incorporer la purée de cassis.",
+    "Verser cette mousse par dessus le fond  en génoise et laisser prendre au frais.",
+    "Préparation de la mousse au citron:",
+    "Mettre la gélatine à ramollir dans de l'eau froide.",
+    "Prélever les zestes des citrons et les presser.",
+    "Mélanger le fromage blanc et le sucre.",
+    "Faire chauffer le jus de citron et y délayer la gélatine préalablement essorée.",
+    "Mélanger le jus de citron au fromage blanc sucré.",
+    "Monter la crème en chantilly et l'incorporer à la spatule au fromage blanc.",
+    "Verser cette mousse par dessus la mousse au cassis et placer au frais quelques heures pour que le gâteau raffermisse.",
+    "Décorer à votre guise et servir bien frais."
+   ],
+   "notes": "",
+   "maj": 1798029950470
   }
  ],
  "courses": {
