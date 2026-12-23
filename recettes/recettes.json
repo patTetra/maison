@@ -1,0 +1,1484 @@
+{
+ "recettes": [
+  {
+   "id": "mousse-marie-morin",
+   "titre": "Mousse au chocolat Marie Morin",
+   "cat": "Desserts",
+   "base": 6,
+   "maj": 1,
+   "ing": [
+    {
+     "q": 8,
+     "u": "",
+     "n": "blancs d'œufs"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "n": "chocolat noir"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "beurre demi-sel"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sucre roux"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sel"
+    }
+   ],
+   "etapes": [
+    "Faites fondre le chocolat noir et le beurre demi-sel au bain-marie.",
+    "Pendant ce temps, montez les blancs en neige dans un saladier avec le sucre roux et le sel.",
+    "Mettez les jaunes dans un second saladier.",
+    "Incorporez-y le chocolat fondu et mélangez.",
+    "Incorporez délicatement la moitié des blancs à la maryse.",
+    "Recommencez avec la seconde moitié des blancs.",
+    "Versez dans des coupes individuelles et réfrigérez au minimum 3 h."
+   ],
+   "notes": "Œufs crus : œufs très frais, garder au réfrigérateur et manger dans les 24 h."
+  },
+  {
+   "id": "palets-bretons",
+   "titre": "Palets bretons",
+   "cat": "Desserts",
+   "base": 15,
+   "unite": "pièces",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 2,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": 140,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 6,
+     "u": "g",
+     "n": "levure (1/2 sachet)"
+    },
+    {
+     "q": 2,
+     "u": "pincée",
+     "n": "fleur de sel de Guérande"
+    }
+   ],
+   "etapes": [
+    "Mélangez les jaunes et le sucre.",
+    "Ajoutez le beurre, puis la farine et la levure.",
+    "Écrasez un peu la fleur de sel et ajoutez-la à la pâte.",
+    "Faites un boudin, enveloppez-le dans un film alimentaire et laissez reposer au frigo 2 h.",
+    "Préchauffez le four à 180 °C (th. 6).",
+    "Découpez vos sablés et enfournez pour 15 min."
+   ],
+   "notes": "Préparation : 10 min · Cuisson : 15 min"
+  },
+  {
+   "id": "far-breton-kerjeanne",
+   "titre": "Far breton aux pruneaux de KerJeanne",
+   "cat": "Desserts",
+   "base": 6,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 250,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "n": "pruneaux"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "n": "gros œufs"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "n": "lait cru entier"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "n": "beurre demi-sel"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sel"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "bouchon de rhum"
+    }
+   ],
+   "etapes": [
+    "Préchauffez le four à 220 °C (th. 7).",
+    "Lavez les pruneaux et faites-les tremper dans de l'eau tiède le temps de préparer la pâte, pour qu'ils gonflent et restent fondants.",
+    "Tamisez la farine, mélangez-la avec le sucre et le sel, faites un puits, déposez-y les œufs et mélangez.",
+    "Incorporez le lait en fouettant au fur et à mesure, jusqu'à obtenir une pâte homogène sans grumeaux.",
+    "Ajoutez le rhum.",
+    "Beurrez le plat et déposez les pruneaux au fond.",
+    "Versez la pâte et faites cuire 20 min à 220 °C (th. 7).",
+    "Baissez à 180 °C (th. 6) et poursuivez la cuisson 30 min.",
+    "Sortez du four et laissez refroidir dans le moule."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "far-breton-simple",
+   "titre": "Far breton Le Télégramme",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 3,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 130,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 0.5,
+     "u": "l",
+     "n": "lait entier"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "beurre, à l'œil (plutôt beaucoup)"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "pruneaux"
+    }
+   ],
+   "etapes": [
+    "Préchauffez le four à 180 °C et mettez-y le plat avec le beurre.",
+    "Pendant ce temps, mélangez les œufs et le sucre, puis ajoutez la farine et le lait.",
+    "Quand le beurre est bien fondu, versez la pâte et ajoutez les pruneaux.",
+    "Remettez au four jusqu'à ce que le far ait une jolie couleur et soit bien gonflé."
+   ],
+   "notes": "Temps de cuisson : à surveiller à l'œil."
+  },
+  {
+   "id": "pain-d-epices",
+   "titre": "Pain d'épices",
+   "cat": "Desserts",
+   "base": 1,
+   "unite": "gâteau",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 250,
+     "u": "g",
+     "n": "miel"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "levure chimique"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "sucre vanillé"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "anis vert"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "muscade râpée"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "cannelle en poudre (3 g)"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "gingembre en poudre (2 g)"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "quatre-épices"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 15,
+     "u": "cl",
+     "n": "lait"
+    }
+   ],
+   "etapes": [
+    "Faites chauffer le miel à la casserole ou au micro-ondes.",
+    "Mettez l'anis à infuser dans le lait tiède.",
+    "Dans un saladier, versez le miel bien chaud sur la farine mélangée à la levure, aux deux sucres et aux épices (muscade, cannelle, gingembre, quatre-épices).",
+    "En remuant avec une cuillère en bois, incorporez petit à petit les œufs, puis un peu de lait juste tiède, passé au chinois, pour amalgamer le tout.",
+    "Préchauffez le four à 160 °C (th. 5/6).",
+    "Versez la préparation dans un moule à cake bien beurré et fariné.",
+    "Enfournez et laissez cuire 1 h (10 à 15 minutes pour des mini-cannelés, 25 min pour des demi-cercles).",
+    "Démoulez le pain d'épices chaud et recouvrez-le immédiatement de film.",
+    "Attendez au moins 24 h avant de le déguster."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "couscous-companion",
+   "titre": "Couscous de légumes (Companion)",
+   "cat": "Plats",
+   "base": 2,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 150,
+     "u": "g",
+     "n": "semoule"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "n": "oignon"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "n": "gousse d'ail"
+    },
+    {
+     "q": 7.5,
+     "u": "cl",
+     "n": "huile"
+    },
+    {
+     "q": 0.5,
+     "u": "c. à soupe",
+     "n": "ras-el-hanout"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "carottes"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "navets"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "aubergines"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "n": "courgettes"
+    },
+    {
+     "q": 25,
+     "u": "g",
+     "n": "céleri branche"
+    },
+    {
+     "q": 30,
+     "u": "cl",
+     "n": "bouillon de poule"
+    },
+    {
+     "q": 0.5,
+     "u": "feuille",
+     "n": "laurier"
+    },
+    {
+     "q": 0.5,
+     "u": "c. à café",
+     "n": "concentré de tomates"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "sel"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "poivre"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "morceaux de poulet (ou aiguillettes)"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "merguez"
+    }
+   ],
+   "etapes": [
+    "Préparez la semoule comme indiqué sur l'emballage pour qu'elle absorbe l'eau.",
+    "Épluchez l'oignon et coupez-le grossièrement. Dans le robot muni du couteau hachoir ultrablade, avec couvercle et bouchon verrouillés, programmez vitesse 11 pendant 10 secondes. Si nécessaire, ramenez l'oignon au milieu à la spatule et relancez 10 secondes.",
+    "Remplacez le couteau par le mélangeur. Écrasez l'ail avec la lame d'un couteau, mettez-le dans le robot avec l'huile, le ras-el-hanout et le laurier. Verrouillez avec le bouchon et lancez Mijoté P1, 130 °C, 4 min.",
+    "Épluchez les légumes et coupez-les en morceaux.",
+    "À la fin du programme, ajoutez le bouillon, le concentré de tomates et les légumes. Salez et poivrez.",
+    "Verrouillez le couvercle et installez le cuiseur vapeur : la viande au premier étage, la semoule gonflée au second. Lancez le mode Steam 40 min.",
+    "Servez chaud."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tiramisu-citron",
+   "titre": "Tiramisu au citron",
+   "cat": "Desserts",
+   "base": 6,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Lemon curd"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "citron (zeste)"
+    },
+    {
+     "q": 120,
+     "u": "ml",
+     "n": "jus de citron"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Crème mascarpone"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "n": "mascarpone"
+    },
+    {
+     "q": 200,
+     "u": "ml",
+     "n": "crème liquide entière bien froide"
+    },
+    {
+     "q": 45,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "extrait de vanille"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "boudoirs ou biscuits à la cuillère"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "citrons bio (2 ou 3)"
+    }
+   ],
+   "etapes": [],
+   "notes": "C'est tellement bon, facile et rapide à faire."
+  },
+  {
+   "id": "focaccia",
+   "titre": "Focaccia",
+   "cat": "Autres",
+   "base": 1,
+   "unite": "plat",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 420,
+     "u": "ml",
+     "n": "eau tiède (28 °C)"
+    },
+    {
+     "q": 4,
+     "u": "g",
+     "n": "levure boulangère instantanée"
+    },
+    {
+     "q": 5,
+     "u": "g",
+     "n": "miel"
+    },
+    {
+     "q": 15,
+     "u": "g",
+     "n": "huile d'olive"
+    },
+    {
+     "q": 11,
+     "u": "g",
+     "n": "sel"
+    },
+    {
+     "q": 500,
+     "u": "g",
+     "n": "farine à 12 g de protéines"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "huile d'olive pour le dessus"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "fleur de sel, romarin ou garniture au choix"
+    }
+   ],
+   "etapes": [
+    "Mélangez tous les ingrédients de la pâte à la cuillère pendant 1 à 2 min.",
+    "Laissez reposer 15 min, puis faites 4 rabats avec les mains mouillées. Couvrez la pâte.",
+    "Laissez reposer encore 15 min, faites 4 rabats, puis laissez reposer 2 h à température ambiante en couvrant le plat.",
+    "Versez un bon filet d'huile d'olive sur la pâte et faites des trous du bout des doigts pour faire apparaître les bulles. Ajoutez la fleur de sel, le romarin ou la garniture de votre choix.",
+    "Faites cuire environ 25 min à 220 °C."
+   ],
+   "notes": "Pour un plat en métal de 23 × 33 cm."
+  },
+  {
+   "id": "moelleux-chocolat",
+   "titre": "Moelleux au chocolat",
+   "cat": "Desserts",
+   "base": 1,
+   "unite": "gâteau",
+   "maj": 1,
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Moelleux"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "n": "chocolat noir"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": 160,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 0.5,
+     "u": "sachet",
+     "n": "levure chimique"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "paquet de Smarties"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Ganache au chocolat"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "chocolat au lait"
+    },
+    {
+     "q": 20,
+     "u": "cl",
+     "n": "crème liquide entière"
+    },
+    {
+     "q": 20,
+     "u": "g",
+     "n": "beurre (optionnel)"
+    }
+   ],
+   "etapes": [
+    "# Moelleux",
+    "Faites fondre ensemble au bain-marie le chocolat noir et le beurre.",
+    "Blanchissez le sucre et les œufs entiers. Ajoutez le chocolat fondu, la farine et la levure, et mélangez le tout.",
+    "Versez dans un moule à gâteau beurré et faites cuire à 180 °C pendant 15 à 20 min.",
+    "Laissez reposer 5 min.",
+    "# Ganache au chocolat",
+    "Coupez le chocolat au lait en petits morceaux pour qu'il fonde plus facilement.",
+    "Faites chauffer la crème dans une petite casserole jusqu'à frémissement, sans la faire bouillir.",
+    "Versez la crème chaude sur le chocolat haché et laissez reposer 1 à 2 min.",
+    "Mélangez doucement à la spatule ou au fouet jusqu'à obtenir une ganache lisse et brillante.",
+    "Si vous le souhaitez, incorporez le beurre en petits morceaux pour plus de brillance et de souplesse.",
+    "Laissez tiédir quelques minutes pour que la ganache épaississe légèrement.",
+    "# Finition",
+    "Versez la ganache sur le moelleux en partant du centre, laissez couler sur les côtés et lissez à la spatule.",
+    "Déposez les Smarties sur le dessus."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "buche-deux-saumons",
+   "titre": "Bûche aux deux saumons",
+   "cat": "Entrées",
+   "base": 1,
+   "unite": "bûche",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 12,
+     "u": "",
+     "n": "tranches de saumon fumé"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "pavés de saumon cru"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "citrons bio"
+    },
+    {
+     "q": 4,
+     "u": "c. à soupe",
+     "n": "huile d'olive"
+    },
+    {
+     "q": 2,
+     "u": "c. à café",
+     "n": "coriandre moulue"
+    },
+    {
+     "q": 600,
+     "u": "g",
+     "n": "fromage frais"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "concombre"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "n": "échalotes hachées"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "aneth"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "cerfeuil"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "ciboulette"
+    },
+    {
+     "q": 12,
+     "u": "",
+     "n": "grandes tranches de pain de mie sans croûte"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "sel"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "poivre"
+    }
+   ],
+   "etapes": [
+    "Hachez au couteau 3 tranches de saumon fumé et le saumon cru. Râpez le zeste du citron. Mettez ce hachis dans un plat creux, arrosez-le d'huile et du jus du citron. Salez peu, poivrez, saupoudrez de coriandre et réservez au frais.",
+    "Dans une jatte, mélangez le fromage frais avec le concombre coupé en petits dés et les échalotes hachées. Ajoutez les herbes ciselées, poivrez et remuez bien.",
+    "Tapissez un moule à bûche de film alimentaire et répartissez le reste des tranches de saumon fumé. Placez 3 tranches de pain de mie dans la longueur et étalez la moitié de la crème aux herbes en couche épaisse. Déposez le tartare au centre, recouvrez avec le reste de crème, puis disposez les dernières tranches de pain de mie. Tassez légèrement, filmez et réservez au frais au moins 2 h.",
+    "Servez la bûche démoulée et coupée en tranches."
+   ],
+   "notes": "Saumon cru : produit très frais, au réfrigérateur jusqu'au service, à consommer rapidement."
+  },
+  {
+   "id": "creme-anglaise-robot",
+   "titre": "Crème anglaise au robot",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 500,
+     "u": "g",
+     "n": "lait"
+    },
+    {
+     "q": 6,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 70,
+     "u": "g",
+     "n": "sucre semoule"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "sucre vanillé"
+    }
+   ],
+   "etapes": [
+    "Mettez dans le bol le lait, les jaunes d'œufs et les sucres. Réglez 7 minutes à 80 °C, vitesse 4.",
+    "Si la crème est grumeleuse, mixez 15 à 20 secondes à vitesse 9, sans chauffer."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "creme-anglaise-companion",
+   "titre": "Crème anglaise au Companion",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 6,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 500,
+     "u": "ml",
+     "n": "lait demi-écrémé"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "extrait de vanille"
+    }
+   ],
+   "etapes": [
+    "Dans le bol du robot muni du batteur, mettez les jaunes et le sucre. Mixez en vitesse 4 pendant 1 minute. Au bout de 30 secondes, ajoutez la vanille et le lait par l'ouverture du couvercle.",
+    "Lancez le programme Dessert à 85 °C (pas plus) pendant 12 minutes.",
+    "Laissez refroidir avant de servir."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "creme-cafe",
+   "titre": "Crème au café",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 6,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 135,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 3,
+     "u": "c. à café",
+     "n": "café soluble"
+    },
+    {
+     "q": 45,
+     "u": "cl",
+     "n": "lait"
+    },
+    {
+     "q": 30,
+     "u": "cl",
+     "n": "crème liquide"
+    }
+   ],
+   "etapes": [],
+   "notes": "Préparation manquante."
+  },
+  {
+   "id": "oeufs-au-lait-airfryer",
+   "titre": "Œufs au lait à l'air fryer",
+   "cat": "Desserts",
+   "base": 8,
+   "unite": "pots",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 4,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 600,
+     "u": "ml",
+     "n": "lait tiède"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "n": "sucre (30 à 50 g, ou sucralose)"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "caramel liquide ou vanille"
+    }
+   ],
+   "etapes": [
+    "Battez les œufs avec le sucre et le caramel (ou la vanille), puis ajoutez doucement le lait tiède.",
+    "Versez dans les pots et faites cuire à l'air fryer 6 min à 160 °C.",
+    "Poursuivez la cuisson 6 min à 180 °C (la cuisson en 2 temps donne une meilleure texture)."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sauce-beurre-poisson",
+   "titre": "Sauce au beurre pour poisson",
+   "cat": "Autres",
+   "base": 2,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 40,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": 10,
+     "u": "cl",
+     "n": "crème fraîche"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "échalote"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "n": "citron (2 c. à soupe de jus)"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "n": "verre de vin blanc"
+    }
+   ],
+   "etapes": [
+    "Coupez finement l'échalote.",
+    "Dans une casserole, à feu doux, faites suer l'échalote avec le vin blanc et le jus de citron. Laissez un peu évaporer.",
+    "Au moment de servir, faites fondre le beurre dans la sauce, puis délayez avec la crème fraîche."
+   ],
+   "notes": "La réduction peut se préparer un peu à l'avance, pendant la cuisson du poisson par exemple."
+  },
+  {
+   "id": "buche-framboises",
+   "titre": "Bûche de Noël aux framboises",
+   "cat": "Desserts",
+   "base": 1,
+   "unite": "bûche",
+   "maj": 1,
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Biscuit"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "levure chimique"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sel"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Crème aux framboises"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "n": "framboises (fraîches ou surgelées)"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "n": "crème liquide entière"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "n": "sucre glace"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "jus de citron"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "framboises pour la décoration"
+    }
+   ],
+   "etapes": [
+    "# Biscuit",
+    "Préchauffez le four à 180 °C (th. 6) et tapissez une plaque de papier sulfurisé.",
+    "Battez les œufs avec le sucre jusqu'à ce que le mélange soit mousseux et léger.",
+    "Tamisez la farine, la levure et le sel sur les œufs, et incorporez délicatement à la spatule.",
+    "Étalez sur la plaque et enfournez 10 à 12 min, jusqu'à ce que le biscuit soit doré et élastique.",
+    "Retournez le biscuit sur un torchon propre et humide, retirez le papier, roulez-le dans le torchon et laissez refroidir.",
+    "# Crème aux framboises",
+    "Mixez les framboises avec le jus de citron, puis passez la purée au tamis pour enlever les pépins.",
+    "Fouettez la crème liquide en pics fermes, puis incorporez délicatement le sucre glace et la purée.",
+    "# Montage",
+    "Déroulez le biscuit, étalez la crème sur toute la surface et roulez délicatement.",
+    "Posez la bûche sur un plat, décorez de framboises fraîches et, si vous voulez, d'un peu de sucre glace.",
+    "Réfrigérez au moins 2 h avant de servir."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "poulet-creme-chorizo",
+   "titre": "Aiguillettes de poulet à la crème de chorizo et piment",
+   "cat": "Plats",
+   "base": 4,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 500,
+     "u": "g",
+     "n": "aiguillettes de poulet"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "gousses d'ail, émincées"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "chorizo, en dés"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "oignon, émincé"
+    },
+    {
+     "q": 200,
+     "u": "ml",
+     "n": "crème fraîche"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "beurre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "sel et poivre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "persil frais"
+    }
+   ],
+   "etapes": [
+    "Dans une grande poêle, faites chauffer le beurre à feu moyen et faites revenir l'oignon jusqu'à ce qu'il soit doré.",
+    "Ajoutez le chorizo et faites cuire quelques minutes, jusqu'à ce qu'il soit croustillant.",
+    "Ajoutez l'ail et remuez 1 min.",
+    "Ajoutez les aiguillettes et faites-les cuire jusqu'à ce qu'elles soient dorées et cuites à cœur.",
+    "Versez la crème, mélangez bien et laissez mijoter 5 min.",
+    "Salez et poivrez à votre goût.",
+    "Servez chaud avec du persil haché, accompagné de pâtes ou de riz."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "jambalaya",
+   "titre": "Jambalaya créole",
+   "cat": "Plats",
+   "base": 5,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 300,
+     "u": "g",
+     "n": "riz basmati"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "n": "poulet, en morceaux"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "saucisse de Toulouse, tranchée"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "crevettes décortiquées"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "oignon, émincé"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "gousses d'ail, émincées"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "poivron rouge, en dés"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "poivron vert, en dés"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "n": "tomates concassées en boîte"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "paprika"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "thym séché"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "cumin moulu"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "cayenne (selon votre goût)"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "n": "bouillon de volaille ou de légumes"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "huile d'olive"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "sel et poivre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "persil frais"
+    }
+   ],
+   "etapes": [
+    "Dans un faitout, chauffez l'huile d'olive à feu moyen et faites revenir l'oignon et l'ail jusqu'à ce qu'ils soient translucides.",
+    "Ajoutez le poulet et la saucisse et faites dorer environ 5 à 7 min.",
+    "Incorporez les poivrons et faites cuire encore 5 min.",
+    "Ajoutez les tomates, le paprika, le thym, le cumin, le cayenne, du sel et du poivre, puis mélangez.",
+    "Versez le riz et mélangez pour bien l'enrober.",
+    "Ajoutez le bouillon, portez à ébullition, réduisez le feu, couvrez et laissez mijoter environ 20 min, jusqu'à ce que le riz soit cuit et le liquide absorbé.",
+    "Ajoutez les crevettes, mélangez délicatement et laissez cuire 5 à 7 min, jusqu'à ce qu'elles soient bien roses.",
+    "Rectifiez l'assaisonnement, garnissez de persil et servez chaud, avec une salade verte ou du pain croustillant."
+   ],
+   "notes": "Pour 4 à 6 personnes."
+  },
+  {
+   "id": "cake-jambon-jacqueline",
+   "titre": "Cake au jambon de Jacqueline",
+   "cat": "Apéro",
+   "base": 1,
+   "unite": "gâteau",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 200,
+     "u": "g",
+     "n": "jambon"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "saucisson à l'ail"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "gruyère râpé"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "lait"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "n": "beurre"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "levure"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "œufs"
+    }
+   ],
+   "etapes": [
+    "Au four : faites cuire à 220 °C pendant 35 min.",
+    "Ou à l'air fryer : préchauffez 5 min, puis cuisez en mode Bake à 170 °C pendant 30 min."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "filet-mignon-boursin",
+   "titre": "Filet mignon au Boursin (Companion)",
+   "cat": "Plats",
+   "base": 4,
+   "unite": "pers.",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 1,
+     "u": "",
+     "n": "filet mignon, en tranches"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "échalote"
+    },
+    {
+     "q": 15,
+     "u": "cl",
+     "n": "eau"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "cube de bouillon de volaille"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "Maïzena"
+    },
+    {
+     "q": 280,
+     "u": "g",
+     "n": "Boursin ail et fines herbes"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "petite boîte de champignons de Paris (ou frais)"
+    },
+    {
+     "q": 1,
+     "u": "c. à soupe",
+     "n": "huile d'olive"
+    }
+   ],
+   "etapes": [
+    "Pelez l'échalote, mettez-la dans le bol muni du hachoir Ultrablade et hachez 10 secondes en vitesse 11.",
+    "Remplacez le hachoir par le mélangeur et faites rissoler 5 min à 130 °C, vitesse 1, avec un filet d'huile d'olive.",
+    "Ajoutez tous les autres ingrédients et lancez le programme Mijoté P2 pour 45 min."
+   ],
+   "notes": "Préparation : 5 min · Cuisson : 45 min. On peut doubler les quantités sans changer les temps."
+  },
+  {
+   "id": "palets-kerjeanne",
+   "titre": "Palets bretons pur beurre de KerJeanne",
+   "cat": "Desserts",
+   "base": 25,
+   "unite": "pièces",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 3,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 160,
+     "u": "g",
+     "n": "beurre demi-sel mou"
+    },
+    {
+     "q": 160,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 225,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 1,
+     "u": "sachet",
+     "n": "levure"
+    }
+   ],
+   "etapes": [
+    "Préchauffez le four à 200 °C (th. 7).",
+    "Dans un saladier, fouettez le sucre et les jaunes d'œufs jusqu'à ce que le mélange blanchisse.",
+    "Incorporez le beurre et fouettez de nouveau.",
+    "Mélangez la farine avec la levure et incorporez à la pâte.",
+    "Travaillez à la spatule jusqu'à obtenir une pâte homogène.",
+    "Versez dans de petits moules ronds de 5 à 6 cm de diamètre, sur environ 1 cm d'épaisseur.",
+    "Faites cuire 15 min, jusqu'à ce que les palets soient bien dorés.",
+    "Démoulez et laissez refroidir en les manipulant délicatement : ils sont très friables à la sortie du four."
+   ],
+   "notes": "Se conservent très bien dans une boîte en fer."
+  },
+  {
+   "id": "cuisson-araignee",
+   "titre": "Cuisson de l'araignée de mer",
+   "cat": "Plats",
+   "base": 3,
+   "unite": "litres d'eau",
+   "maj": 1,
+   "ing": [
+    {
+     "q": 3,
+     "u": "l",
+     "n": "eau"
+    },
+    {
+     "q": 90,
+     "u": "g",
+     "n": "sel"
+    },
+    {
+     "q": 2,
+     "u": "c. à café",
+     "n": "piment doux"
+    },
+    {
+     "q": 18,
+     "u": "",
+     "n": "clous de girofle"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "araignées de mer vivantes"
+    }
+   ],
+   "etapes": [
+    "Portez le court-bouillon à ébullition et plongez l'araignée vivante à l'envers. L'eau doit la recouvrir (cuisez en plusieurs fois selon la taille du faitout).",
+    "À la reprise de l'ébullition, baissez le feu et laissez cuire 20 min.",
+    "Sortez l'araignée et enlevez l'opercule du dessous pour vider l'eau de la carapace.",
+    "Laissez refroidir 1 h avant de mettre quelques heures au frigo.",
+    "Décortiquez et dégustez."
+   ],
+   "notes": "Par litre d'eau : 30 g de sel et 6 clous de girofle. Piment doux : 1 c. à café pour 1,5 l."
+  },
+  {
+   "id": "gateau-coeur-de-manon",
+   "titre": "Gâteau Cœur de Manon",
+   "cat": "Desserts",
+   "base": 1,
+   "unite": "gâteau",
+   "maj": 1,
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Coque en chocolat"
+    },
+    {
+     "q": 180,
+     "u": "g",
+     "n": "chocolat noir de couverture (à défaut, Lindt à cuisiner 70 %)"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Mousse au chocolat blanc"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "n": "chocolat blanc pâtissier"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 15,
+     "u": "cl",
+     "n": "crème fluide au mascarpone"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "jaunes d'œufs"
+    },
+    {
+     "q": 4,
+     "u": "g",
+     "n": "gélatine (2 feuilles)"
+    },
+    {
+     "q": 15,
+     "u": "cl",
+     "n": "lait demi-écrémé (150 g)"
+    },
+    {
+     "q": 1,
+     "u": "c. à café",
+     "n": "vanille liquide"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Mousse au chocolat noir"
+    },
+    {
+     "q": 110,
+     "u": "g",
+     "n": "chocolat noir"
+    },
+    {
+     "q": 90,
+     "u": "g",
+     "n": "lait"
+    },
+    {
+     "q": 180,
+     "u": "g",
+     "n": "crème à 30 %"
+    },
+    {
+     "q": 1,
+     "u": "feuille",
+     "n": "gélatine"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Meringue"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "blancs d'œufs"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "sucre"
+    }
+   ],
+   "etapes": [
+    "# Coque en chocolat",
+    "Il existe une technique de tempérage au Companion, peu convaincante : tempérez plutôt au bain-marie.",
+    "Hachez le chocolat au couteau et faites-en fondre les 2/3 au bain-marie. À 55 °C, ajoutez hors du feu le 1/3 restant et mélangez jusqu'à ce que la température descende à 29 °C. Remettez au bain-marie sur feu très doux jusqu'à 32 °C (à ne pas dépasser, sinon tout est à recommencer).",
+    "Faites couler le chocolat dans le moule et retournez-le pour évacuer l'excédent et éviter une coque trop épaisse.",
+    "Réservez au frigo ou au congélateur.",
+    "# Mousse au chocolat blanc",
+    "Placez la crème au congélateur et mettez la gélatine dans un bol d'eau froide.",
+    "Pour la crème anglaise, mettez les jaunes et le sucre dans la cuve du Companion munie du batteur.",
+    "Mixez en vitesse 4 pendant 1 minute. Au bout de 30 secondes, ajoutez la vanille et le lait par l'ouverture du couvercle.",
+    "Lancez le mode crème dessert (vitesse 4, 85 °C, 12 minutes).",
+    "Laissez tourner le Companion et ajoutez petit à petit le chocolat blanc, puis la gélatine essorée.",
+    "Filmez au contact et réservez au frais.",
+    "Quand la crème anglaise est assez refroidie, montez la crème en chantilly (batteur dans la cuve). Incorporez-la délicatement à la crème anglaise et versez dans le moule jusqu'aux 2/3.",
+    "Placez au frigo 2 heures minimum, ou au congélateur.",
+    "# Mousse au chocolat noir",
+    "Un quart d'heure avant, placez la crème au congélateur et mettez la gélatine dans un bol d'eau froide.",
+    "Faites fondre le chocolat avec le lait au micro-ondes (30 secondes devraient suffire).",
+    "Ajoutez la gélatine essorée et mélangez bien.",
+    "Montez la crème en chantilly pas trop ferme, incorporez-la délicatement au chocolat et versez dans le moule jusqu'en haut.",
+    "Réservez une nuit au congélateur.",
+    "# Meringues",
+    "Préchauffez le four à 110 °C.",
+    "Mettez les blancs et le sucre dans la cuve du Companion munie du batteur.",
+    "Lancez en vitesse 8 à 40 °C pendant 10 minutes, sans le bouchon vapeur.",
+    "Mettez la meringue dans une poche à douille. Sur une plaque couverte de papier cuisson, réalisez un fond de la taille du moule et, avec le reste, de petites meringues.",
+    "Enfournez et faites cuire pendant 1 h 30.",
+    "# Dressage",
+    "Posez le fond de meringue sur le plat de service, démoulez le gâteau et posez-le dessus.",
+    "Écrasez les meringues restantes et disposez la poudre autour du gâteau. Ajoutez un peu de poudre d'or et une feuille d'or sur la coque.",
+    "Laissez décongeler au réfrigérateur au moins 6 heures."
+   ],
+   "notes": ""
+  }
+ ],
+ "courses": {
+  "maj": 0,
+  "liste": {},
+  "coche": [],
+  "libre": []
+ }
+}

@@ -1,1 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recettes">
+<link rel="apple-touch-icon" href="icone.png">
+<title>Mes recettes</title>
+<style>
+:root{--fond:#faf6f0;--carte:#fff;--texte:#2b211c;--gris:#8a7d74;--accent:#a4472a;--trait:#eadfd3}
+@media(prefers-color-scheme:dark){:root{--fond:#171311;--carte:#231e1b;--texte:#f3ece6;--gris:#a89b91;--accent:#e07a55;--trait:#3a312c}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 -apple-system,system-ui,sans-serif;background:var(--fond);color:var(--texte);padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+main{max-width:900px;margin:auto;padding:14px}
+h1{margin:6px 0 12px;font-size:28px}h2{font-size:19px;margin:22px 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:8px 15px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+input,select,textarea{width:100%;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px}
+textarea{min-height:130px}
+label{display:block;margin:12px 0 4px;color:var(--gris);font-size:14px}
+.rang{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.grille{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:14px}
+.tuile{cursor:pointer}.tuile b{display:block}.tuile small,.gris{color:var(--gris);font-size:14px}
+.ligne{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--trait);align-items:baseline;cursor:pointer}
+.ligne span:first-child{min-width:90px;font-weight:600;color:var(--accent)}
+.fait{opacity:.4;text-decoration:line-through}
+.pers{font-size:22px;min-width:90px;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--carte);border-top:1px solid var(--trait);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none}nav button.on{color:var(--accent);font-weight:700}
+#minuteurs{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+#minuteurs button{box-shadow:0 3px 12px #0004}
+.sonne{animation:s .7s infinite alternate}@keyframes s{to{background:var(--accent);color:#fff}}
+@media(min-width:700px){body{font-size:19px}}
+</style>
+</head>
+<body>
+<main id="vue"></main>
+<div id="minuteurs"></div>
+<nav id="nav"></nav>
+<script>
+const CATS=['Apéro','Entrées','Plats','Desserts','Autres'];
+const UNITES=['','g','kg','ml','cl','l','c. à soupe','c. à café','pincée','sachet','feuille'];
+const UN=['pers.','pots','parts','pièces','gâteau','plat','bûche',"litres d'eau"];
+const section=t=>t.startsWith('#'),titreSec=t=>t.replace(/^#\s*/,'');
+const combien=(r,f=1)=>{const n=Math.round(r.base*f*10)/10,u=r.unite||'pers.';return String(n).replace('.',',')+' '+(n>=2?{'gâteau':'gâteaux','plat':'plats','bûche':'bûches'}[u]||u:u)};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem('mesrecettes_'+k))??d}catch(e){return d}};
+const ecrire=(k,v)=>{try{localStorage.setItem('mesrecettes_'+k,JSON.stringify(v))}catch(e){}};
+let data=lire('recettes',{recettes:[],courses:{maj:0,liste:{},coche:[],libre:[]}});
+let vue='liste',courant=null,pers=0,facteur=1,cat='Tout',cherche='',coches=new Set(),cuisine=false,verrou=null,etat='',brouillon=null;
 
+/* ---------- synchro GitHub ---------- */
+function depot(){
+  const r=lire('depot',null);if(r&&r.repo)return r;
+  if(!location.hostname.endsWith('.github.io'))return null;
+  const owner=location.hostname.split('.')[0];
+  let seg=location.pathname.split('/').slice(1,-1).filter(Boolean);
+  const repo=seg.shift()||location.hostname;
+  return{owner,repo,chemin:[...seg,'recettes.json'].join('/')};
+}
+function fusion(a,b){
+  const m=new Map();
+  for(const r of [...(a.recettes||[]),...(b.recettes||[])]){const x=m.get(r.id);if(!x||r.maj>x.maj)m.set(r.id,r)}
+  const ca=a.courses||{maj:0},cb=b.courses||{maj:0};
+  return{recettes:[...m.values()],courses:{liste:{},coche:[],libre:[],...(cb.maj>ca.maj?cb:ca)}};
+}
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const deb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+let file=Promise.resolve();
+const synchro=()=>file=file.then(synchroniser);
+async function synchroniser(){
+  const jeton=lire('jeton',''),d=depot();
+  try{
+    if(!jeton||!d){
+      const r=await fetch('recettes.json?t='+Date.now());
+      if(r.ok)data=fusion(data,await r.json());
+      etat='Lecture seule sur cet appareil : ajoutez le jeton dans Réglages pour synchroniser.';
+    }else{
+      etat='Synchronisation…';statut();
+      const url=`https://api.github.com/repos/${d.owner}/${d.repo}/contents/${d.chemin}`;
+      const h={Authorization:'Bearer '+jeton,Accept:'application/vnd.github+json'};
+      const g=await fetch(url,{headers:h,cache:'no-store'});
+      let sha,distant=null;
+      if(g.ok){const j=await g.json();sha=j.sha;distant=JSON.parse(deb64(j.content))}
+      else if(g.status!==404)throw new Error(g.status);
+      if(distant)data=fusion(data,distant);
+      const texte=JSON.stringify(data,null,1);
+      if(!distant||JSON.stringify(distant,null,1)!==texte){
+        const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'Recettes',content:b64(texte),sha})});
+        if(!p.ok)throw new Error(p.status);
+      }
+      etat='✓ Synchronisé';
+    }
+  }catch(e){etat='⚠️ Non synchronisé ('+e.message+'). Les changements restent sur cet appareil.'}
+  ecrire('recettes',data);
+  if(vue!=='edit'&&vue!=='reglages')affiche();else statut();
+}
+function statut(){const s=$('#etat');if(s)s.textContent=etat}
+function sauve(){ecrire('recettes',data);synchro()}
+function majCourses(){data.courses.maj=Date.now();sauve()}
+
+/* ---------- quantités ---------- */
+function arrondi(q,u){
+  if(u==='g'||u==='ml')return q>=50?Math.round(q/5)*5:Math.round(q);
+  if(u==='pincée'||u==='sachet'||u==='feuille')return Math.max(1,Math.round(q));
+  if(u==='kg'||u==='l')return Math.round(q*100)/100;
+  if(u==='cl')return Math.round(q);
+  if(!u&&q>=2)return Math.round(q);
+  return Math.max(.5,Math.round(q*2)/2);
+}
+function qte(i,f){
+  if(i.q==null)return'';
+  const n=String(arrondi(i.q*f,i.u)).replace('.',',');
+  const u=(i.u==='pincée'||i.u==='sachet'||i.u==='feuille')&&parseFloat(n)>=2?i.u+'s':i.u;
+  return n+(u?' '+u:'');
+}
+const nb=v=>{v=String(v).trim().replace(',','.');if(!v)return null;const [a,b]=v.split('/');const x=b?a/b:+a;return isFinite(x)&&x>0?x:null};
+const rec=id=>data.recettes.find(r=>r.id===id&&!r.suppr);
+const actives=()=>data.recettes.filter(r=>!r.suppr).sort((a,b)=>(b.fav|0)-(a.fav|0)||a.titre.localeCompare(b.titre,'fr'));
+
+/* ---------- affichage ---------- */
+function va(v){vue=v;scrollTo(0,0);affiche()}
+function affiche(){
+  ({liste:vListe,fiche:vFiche,edit:vEdit,courses:vCourses,reglages:vReglages})[vue]();
+  $('#nav').innerHTML=[['liste','📖 Recettes'],['edit','➕ Ajouter'],['courses','🛒 Courses'],['reglages','⚙️ Réglages']].map(([v,t])=>`<button class="${vue===v?'on':''}" onclick="${v==='edit'?'nouvelle()':`va('${v}')`}">${t}</button>`).join('');
+}
+const sansAccent=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function tuiles(){
+  const q=sansAccent(cherche);
+  const l=actives().filter(r=>(cat==='Tout'||(cat==='★'?r.fav:r.cat===cat))&&(!q||sansAccent(r.titre+' '+r.ing.map(i=>i.n).join(' ')).includes(q)));
+  return l.map(r=>`<div class="carte tuile" onclick="ouvre('${r.id}')"><b>${r.fav?'★ ':''}${esc(r.titre)}</b><small>${esc(r.cat)} · ${combien(r)}</small></div>`).join('')||'<p class="gris">Aucune recette ici.</p>';
+}
+function vListe(){
+  $('#vue').innerHTML=`<h1>Mes recettes</h1><input placeholder="Rechercher un plat ou un ingrédient" value="${esc(cherche)}" oninput="cherche=this.value;$('#tuiles').innerHTML=tuiles()">
+  <div class="rang">${['Tout','★',...CATS].map(c=>`<button class="${cat===c?'p':''}" onclick="cat='${c}';affiche()">${c==='★'?'★ Favoris':c}</button>`).join('')}</div>
+  <div class="grille" id="tuiles">${tuiles()}</div><p class="gris" id="etat">${esc(etat)}</p>`;
+}
+function ouvre(id){courant=id;pers=rec(id).base;facteur=1;coches=new Set();va('fiche')}
+function vFiche(){
+  const r=rec(courant);if(!r)return va('liste');
+  let num=0,sec='';
+  $('#vue').innerHTML=`<div class="rang"><button onclick="va('liste')">← Retour</button><button onclick="favori()">${r.fav?'★ Favori':'☆ Favori'}</button><button onclick="modifie()">✏️ Modifier</button></div>
+  <h1>${esc(r.titre)}</h1>
+  <div class="rang"><button onclick="personnes(-1)">−</button><span class="pers">${combien(r,facteur)}</span><button onclick="personnes(1)">+</button>
+  <button class="${cuisine?'p':''}" onclick="modeCuisine()">🔆 Mode cuisine</button></div>
+  <div class="carte"><b>Je n'ai que…</b><div class="rang"><select id="di" style="flex:2;width:auto">${r.ing.map((i,k)=>{if(section(i.n))sec=' – '+titreSec(i.n);return i.q==null?'':`<option value="${k}">${esc(i.n)}${i.u?' ('+i.u+')':''}${esc(sec)}</option>`}).join('')}</select><input id="dq" inputmode="decimal" placeholder="quantité" style="flex:1;width:80px"><button onclick="dispo()">Ajuster</button></div></div>
+  <h2>Ingrédients</h2>${r.ing.map((i,k)=>section(i.n)?`<h3>${esc(titreSec(i.n))}</h3>`:`<div class="ligne ${coches.has('i'+k)?'fait':''}" onclick="coche(this,'i${k}')"><span>${qte(i,facteur)||'–'}</span><span>${esc(i.n)}</span></div>`).join('')}
+  <h2>Préparation</h2>${r.etapes.map((e,k)=>section(e)?`<h3>${esc(titreSec(e))}</h3>`:`<div class="ligne ${coches.has('e'+k)?'fait':''}" onclick="coche(this,'e${k}')"><span style="min-width:24px">${++num}</span><div>${esc(e)}<div class="rang">${durees(e).map(d=>`<button onclick="event.stopPropagation();minuteur(${d.s},${num})">⏱ ${d.t}</button>`).join('')}</div></div></div>`).join('')}
+  ${r.notes?`<h2>Notes</h2><p>${esc(r.notes)}</p>`:''}
+  <div class="rang"><button class="p" onclick="auxCourses()">🛒 Ajouter aux courses</button></div>`;
+}
+function personnes(d){const p=Math.max(1,Math.round(rec(courant).base*facteur)+d);facteur=p/rec(courant).base;affiche()}
+function dispo(){const i=rec(courant).ing[$('#di').value],v=nb($('#dq').value);if(i&&v){facteur=v/i.q;affiche()}}
+function coche(el,k){coches.has(k)?coches.delete(k):coches.add(k);el.classList.toggle('fait')}
+function favori(){const r=rec(courant);r.fav=!r.fav;r.maj=Date.now();affiche();sauve()}
+async function modeCuisine(){
+  cuisine=!cuisine;
+  try{if(cuisine)verrou=await navigator.wakeLock.request('screen');else await verrou?.release()}
+  catch(e){cuisine=false;alert("Cet appareil n'autorise pas le maintien de l'écran allumé.")}
+  affiche();
+}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){if(cuisine)try{verrou=await navigator.wakeLock.request('screen')}catch(e){}if(lire('jeton',''))synchro()}});
+
+/* ---------- minuteurs ---------- */
+let mins=lire('minuteurs',[]),audio;
+function durees(t){
+  return[...t.matchAll(/(\d+(?:\/\d+)?)\s*(heures?|h|minutes?|min|mn|secondes?)(?![a-zà-ÿ])(?:\s*(\d{1,2})(?![\d\/]|\s*[a-zà-ÿ°%]))?/gi)].map(m=>{
+    const u=m[2][0].toLowerCase(),v=nb(m[1]),x=u==='h'?v*3600+(m[3]||0)*60:u==='m'?v*60:v;return{s:Math.round(x),t:m[0].trim()}});
+}
+function minuteur(s,etape){try{audio=audio||new AudioContext();audio.resume()}catch(e){}mins.push({fin:Date.now()+s*1000,nom:'Étape '+etape});ecrire('minuteurs',mins);tic()}
+function stop(k){mins.splice(k,1);ecrire('minuteurs',mins);tic()}
+function tic(){
+  let son=false;
+  $('#minuteurs').innerHTML=mins.map((m,k)=>{const s=Math.max(0,Math.ceil((m.fin-Date.now())/1000));if(!s)son=true;
+    const h=Math.floor(s/3600),mn=String(Math.floor(s%3600/60)).padStart(2,'0'),sc=String(s%60).padStart(2,'0');
+    return`<button class="${s?'':'sonne'}" onclick="stop(${k})">⏱ ${m.nom} · ${s?(h?h+':':'')+mn+':'+sc:'terminé !'} ✕</button>`}).join('');
+  if(son&&audio){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.3)}
+}
+setInterval(tic,1000);
+
+/* ---------- ajout et modification ---------- */
+function nouvelle(){brouillon={id:null,titre:'',cat:'Plats',base:4,unite:'pers.',ing:[],etapes:[],notes:''};va('edit')}
+function modifie(){brouillon=structuredClone(rec(courant));va('edit')}
+function ligneIng(i){return`<div class="rang ing" style="flex-wrap:nowrap"><input class="q" inputmode="decimal" placeholder="qté" style="width:70px" value="${i.q??''}"><select class="u" style="width:100px">${UNITES.map(u=>`<option value="${u}" ${u===i.u?'selected':''}>${u||'—'}</option>`).join('')}</select><input class="n" placeholder="ingrédient" value="${esc(i.n)}"><button onclick="this.parentNode.remove()">✕</button></div>`}
+function vEdit(){
+  const b=brouillon;
+  $('#vue').innerHTML=`<h1>${b.id?'Modifier':'Nouvelle recette'}</h1>
+  ${b.id?'':`<div class="carte"><b>Coller une recette</b><p class="gris">Collez le texte, l'appli remplit le formulaire. Vérifiez ensuite.</p><textarea id="colle"></textarea><div class="rang"><button class="p" onclick="analyse()">Remplir</button></div></div>`}
+  <label>Titre</label><input id="t" value="${esc(b.titre)}">
+  <label>Catégorie</label><select id="c">${CATS.map(c=>`<option ${c===b.cat?'selected':''}>${c}</option>`).join('')}</select>
+  <label>Quantité obtenue</label><div class="rang" style="flex-wrap:nowrap"><input id="b" inputmode="numeric" value="${b.base}"><select id="un">${UN.map(u=>`<option ${u===(b.unite||'pers.')?'selected':''}>${esc(u)}</option>`).join('')}</select></div>
+  <label>Ingrédients (une ligne commençant par # fait un sous-titre)</label><div id="ings">${(b.ing.length?b.ing:[{q:null,u:'',n:''}]).map(ligneIng).join('')}</div>
+  <button onclick="$('#ings').insertAdjacentHTML('beforeend',ligneIng({q:null,u:'',n:''}))">+ ingrédient</button>
+  <label>Étapes (une par ligne, # pour un sous-titre)</label><textarea id="e" style="min-height:220px">${esc(b.etapes.join('\n'))}</textarea>
+  <label>Notes</label><textarea id="no" style="min-height:70px">${esc(b.notes)}</textarea>
+  <div class="rang"><button class="p" onclick="enregistre()">Enregistrer</button><button onclick="va(brouillon.id?'fiche':'liste')">Annuler</button>${b.id?'<button onclick="supprime()">🗑 Supprimer</button>':''}</div>`;
+}
+const QTE=/^(\d+(?:[.,\/]\d+)?)\s*(kg|gr\.?|g|ml|cl|l|cc|cs|c(?:uill[eè]res?|\.)?\s*à\s*(?:soupe|s\.?|café|c\.?)|càs|càc|pincées?|sachets?|feuilles?)?(?![a-zà-ÿ])\.?\s*(?:de\s+|d['’]\s*)?(.+)$/i;
+function lireIng(l){
+  l=l.replace(/\s*[,;]$/,'');
+  const m=l.match(QTE);
+  if(!m){const p=l.match(/^(une?)\s+(pincée|sachet|feuille)s?\s+(?:de\s+|d['’]\s*)(.+)$/i);return p?{q:1,u:p[2].toLowerCase(),n:p[3]}:{q:null,u:'',n:l}}
+  let u=(m[2]||'').toLowerCase().replace(/\.$/,'');
+  if(u==='gr')u='g';else if(u==='cs'||u==='càs'||/à\s*s/.test(u))u='c. à soupe';else if(u==='cc'||u==='càc'||/à\s*c/.test(u))u='c. à café';else u=u.replace(/^(pincée|sachet|feuille)s$/,'$1');
+  return{q:nb(m[1]),u,n:m[3]};
+}
+function decoupe(texte){
+  const r={titre:'',base:null,unite:'',ing:[],etapes:[]};let partie='',vide=false;const secs=[];
+  const L=texte.split('\n').map(x=>x.trim());
+  const estQte=x=>/^([–\-•*·]|\d|une?\s)/i.test(x||'');
+  for(let k=0;k<L.length;k++){
+    let l=L[k];if(!l){vide=true;continue}
+    const avant=vide;vide=false;const suivante=L.slice(k+1).find(Boolean);
+    const p=l.match(/^pour\s+(\d+)\s*(pots?|parts?|gâteaux?|pièces?|palets?|biscuits?|crêpes?)?/i);
+    if(p&&partie!=='e'){r.base=+p[1];const u=(p[2]||'').toLowerCase();r.unite=u.startsWith('pot')?'pots':u.startsWith('part')?'parts':u.startsWith('gât')?'gâteau':u?'pièces':'pers.';continue}
+    if(/^ingr[ée]dients/i.test(l)){partie='i';const n=l.match(/(\d+)/);if(n)r.base=+n[1];continue}
+    if(/^(pr[ée]paration|[ée]tapes|recette|instructions)\s*:?$/i.test(l)){partie='e';continue}
+    if(/^\d+\s*[.)]\s+/.test(l)){partie='e';r.etapes.push(l.replace(/^\d+\s*[.)]\s+/,''));continue}
+    if(!r.titre&&!partie&&!estQte(l)){r.titre=l;continue}
+    const nom=l.replace(/\s*:$/,'');
+    if(partie==='e'){
+      const titre=(nom.length<50&&!/[.!?)]$/.test(nom)&&secs.some(x=>sansAccent(nom).startsWith(x)&&sansAccent(nom).length-x.length<=8))||/^(dressage|montage|finitions?|d[ée]coration)$/i.test(nom);
+      r.etapes.push(titre?'# '+nom:l);continue;
+    }
+    if(/^\(.*\)$/.test(l)&&r.ing.length){r.ing[r.ing.length-1].n+=' '+l;continue}
+    if(!estQte(l)&&(avant||!r.ing.length||/:$/.test(l))&&estQte(suivante)){secs.push(sansAccent(nom));r.ing.push({q:null,u:'',n:'# '+nom});partie='i';continue}
+    if(estQte(l)||partie==='i'){r.ing.push(lireIng(l.replace(/^[–\-•*·]\s*/,'')));partie='i'}
+  }
+  return r;
+}
+function analyse(){
+  const r=decoupe($('#colle').value),g=/g[âa]teau|tarte|b[ûu]che|entremets|cake/i.test(r.titre);
+  Object.assign(brouillon,{titre:r.titre,base:r.base||(g?1:4),unite:r.unite||(g?'gâteau':'pers.'),ing:r.ing,etapes:r.etapes,cat:g?'Desserts':$('#c').value});vEdit();
+}
+function enregistre(){
+  const ing=[...document.querySelectorAll('.ing')].map(d=>({q:nb(d.querySelector('.q').value),u:d.querySelector('.u').value,n:d.querySelector('.n').value.trim()})).filter(i=>i.n);
+  const r={...brouillon,id:brouillon.id||'r'+Date.now().toString(36),titre:$('#t').value.trim(),cat:$('#c').value,unite:$('#un').value,base:Math.round(nb($('#b').value)||4)||1,ing,etapes:$('#e').value.split('\n').map(x=>x.trim()).filter(Boolean),notes:$('#no').value.trim(),maj:Date.now()};
+  if(!r.titre)return alert('Il manque le titre.');
+  data.recettes=[...data.recettes.filter(x=>x.id!==r.id),r];
+  ouvre(r.id);sauve();
+}
+function supprime(){
+  if(!confirm('Supprimer cette recette ?'))return;
+  const r=rec(brouillon.id);r.suppr=true;r.maj=Date.now();delete data.courses.liste[r.id];va('liste');majCourses();
+}
+
+/* ---------- courses ---------- */
+function auxCourses(){data.courses.liste[courant]=Math.round(facteur*1000)/1000;data.courses.coche=[];majCourses();va('courses')}
+function totaux(){
+  const m=new Map();
+  for(const [id,f] of Object.entries(data.courses.liste)){const r=rec(id);if(!r)continue;
+    for(const i of r.ing){if(section(i.n))continue;let q=i.q==null?null:i.q*f,u=i.u;
+      if(u==='kg'){u='g';q*=1000}if(u==='l'){u='ml';q*=1000}if(u==='cl'){u='ml';q*=10}
+      const k=sansAccent(i.n)+'|'+u;const x=m.get(k)||{k,n:i.n,u,q:null};if(q!=null)x.q=(x.q||0)+q;m.set(k,x)}}
+  return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n,'fr'));
+}
+function vCourses(){
+  const c=data.courses,l=[...totaux(),...c.libre.map(n=>({k:'libre|'+n,n,u:'',q:null}))];
+  $('#vue').innerHTML=`<h1>Liste de courses</h1>
+  <div class="rang">${Object.entries(c.liste).map(([id,f])=>{const r=rec(id);return r?`<button onclick="retire('${id}')">${esc(r.titre)} · ${combien(r,f)} ✕</button>`:''}).join('')}</div>
+  <div class="rang" style="flex-wrap:nowrap"><input id="lib" placeholder="Ajouter autre chose" onkeydown="if(event.key==='Enter')libre()"><button onclick="libre()">+</button></div>
+  ${l.map((x,n)=>`<div class="ligne ${c.coche.includes(x.k)?'fait':''}" onclick="cocheCourse(${n})" data-k="${esc(x.k)}"><span>${qte(x,1)||'•'}</span><span>${esc(x.n)}</span></div>`).join('')||'<p class="gris">Liste vide. Ouvrez une recette puis « Ajouter aux courses ».</p>'}
+  <div class="rang"><button onclick="partage()">📤 Partager</button><button onclick="vide()">Vider la liste</button></div><p class="gris" id="etat">${esc(etat)}</p>`;
+}
+function retire(id){delete data.courses.liste[id];affiche();majCourses()}
+function libre(){const v=$('#lib').value.trim();if(!v)return;data.courses.libre.push(v);affiche();majCourses()}
+function cocheCourse(n){const el=document.querySelectorAll('.ligne')[n],k=el.dataset.k,c=data.courses.coche,p=c.indexOf(k);p<0?c.push(k):c.splice(p,1);el.classList.toggle('fait');majCourses()}
+function vide(){if(!confirm('Vider la liste de courses ?'))return;data.courses={maj:0,liste:{},coche:[],libre:[]};affiche();majCourses()}
+function partage(){
+  const t=[...document.querySelectorAll('.ligne:not(.fait)')].map(e=>'• '+[...e.children].map(s=>s.textContent).join(' ').replace(/^• /,'')).join('\n');
+  if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>alert('Liste copiée.'));
+}
+
+/* ---------- réglages ---------- */
+function vReglages(){
+  const d=depot()||{owner:'',repo:'',chemin:'recettes.json'};
+  $('#vue').innerHTML=`<h1>Réglages</h1><p>Pour synchroniser l'iPhone et la tablette, collez votre jeton GitHub sur chaque appareil. Il reste sur l'appareil.</p>
+  <label>Jeton GitHub (accès « Contents : read and write » à ce dépôt)</label><input id="j" type="password" value="${esc(lire('jeton',''))}">
+  <label>Compte GitHub</label><input id="o" value="${esc(d.owner)}" autocapitalize="off">
+  <label>Dépôt</label><input id="r" value="${esc(d.repo)}" autocapitalize="off">
+  <label>Chemin du fichier</label><input id="ch" value="${esc(d.chemin)}" autocapitalize="off">
+  <div class="rang"><button class="p" onclick="reglages()">Enregistrer et synchroniser</button></div><p class="gris" id="etat">${esc(etat)}</p>`;
+}
+function reglages(){
+  ecrire('jeton',$('#j').value.trim());
+  const owner=$('#o').value.trim(),repo=$('#r').value.trim();
+  if(owner&&repo)ecrire('depot',{owner,repo,chemin:$('#ch').value.trim()||'recettes.json'});
+  synchro();
+}
+affiche();tic();synchro();
+</script>
+</body>
+</html>
