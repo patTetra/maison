@@ -43,6 +43,7 @@ nav button{border:0;background:none}nav button.on{color:var(--accent);font-weigh
 <script>
 const CATS=['Apéro','Entrées','Plats','Desserts','Autres'];
 const UNITES=['','g','kg','ml','cl','l','c. à soupe','c. à café','pincée','sachet','feuille','paquet'];
+const PASTEL={'Apéro':'#fdf0c4','Entrées':'#dcefdc','Plats':'#dbeafa','Desserts':'#fbdfe6','Autres':'#e9e2f7'};
 const UN=['pers.','pots','parts','pièces','gâteau','plat','bûche',"litres d'eau"];
 const section=t=>t.startsWith('#'),titreSec=t=>t.replace(/^#\s*/,'');
 const combien=(r,f=1)=>{const n=Math.round(r.base*f*10)/10,u=r.unite||'pers.';return String(n).replace('.',',')+' '+(n>=2?{'gâteau':'gâteaux','plat':'plats','bûche':'bûches'}[u]||u:u)};
@@ -125,6 +126,7 @@ const actives=()=>data.recettes.filter(r=>!r.suppr).sort((a,b)=>(b.fav|0)-(a.fav
 /* ---------- affichage ---------- */
 function va(v){vue=v;scrollTo(0,0);affiche()}
 function affiche(){
+  const r=vue==='fiche'&&rec(courant);couleurFond(r?PASTEL[r.cat]||'':lire('fond',''));
   ({liste:vListe,fiche:vFiche,edit:vEdit,courses:vCourses,reglages:vReglages})[vue]();
   $('#nav').innerHTML=[['liste','📖 Recettes'],['edit','➕ Ajouter'],['courses','🛒 Courses'],['reglages','⚙️ Réglages']].map(([v,t])=>`<button class="${vue===v?'on':''}" onclick="${v==='edit'?'nouvelle()':`va('${v}')`}">${t}</button>`).join('');
 }
@@ -132,7 +134,7 @@ const sansAccent=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 function tuiles(){
   const q=sansAccent(cherche);
   const l=actives().filter(r=>(cat==='Tout'||(cat==='★'?r.fav:r.cat===cat))&&(!q||sansAccent(r.titre+' '+r.ing.map(i=>i.n).join(' ')).includes(q)));
-  return l.map(r=>`<div class="carte tuile" onclick="ouvre('${r.id}')"><b>${r.fav?'★ ':''}${esc(r.titre)}</b><small>${esc(r.cat)} · ${combien(r)}</small></div>`).join('')||'<p class="gris">Aucune recette ici.</p>';
+  return l.map(r=>`<div class="carte tuile" style="background:${PASTEL[r.cat]||''};--gris:#6b5e58;color:#2b211c" onclick="ouvre('${r.id}')"><b>${r.fav?'★ ':''}${esc(r.titre)}</b><small>${esc(r.cat)} · ${combien(r)}</small></div>`).join('')||'<p class="gris">Aucune recette ici.</p>';
 }
 function vListe(){
   $('#vue').innerHTML=`<h1>Mes recettes</h1><input placeholder="Rechercher un plat ou un ingrédient" value="${esc(cherche)}" oninput="cherche=this.value;$('#tuiles').innerHTML=tuiles()">
