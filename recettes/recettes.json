@@ -1930,6 +1930,56 @@
    ],
    "notes": "",
    "maj": 1798028367648
+  },
+  {
+   "id": "rmy03otq6",
+   "titre": "Mousse chocolat Marie Morin",
+   "cat": "Desserts",
+   "base": 6,
+   "unite": "pots",
+   "ing": [
+    {
+     "q": 8,
+     "u": "",
+     "n": "blancs d’oeufs"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "jaunes d’oeufs"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "n": "Chocolat noir"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "beurre demi-sel"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sucre roux"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sel"
+    }
+   ],
+   "etapes": [
+    "Faites fondre le chocolat noir et le beurre demi-sel au bain marie",
+    "Pendant ce temps, dans un saladier, montez vos blancs d’oeuf en neige en y ajoutant la pincée de sucre roux et le sel.",
+    "Dans un second saladier, mettez les 2 jaunes d’oeufs.",
+    "Incorporez-y le chocolat fondu. Mélangez l’ensemble.",
+    "Incorporez délicatement la moitié de vos blancs en neige à la préparation au chocolat et tournez doucement à l’aide d’une maryse.",
+    "Recommencez avec la seconde moitié des blancs en neige.",
+    "Versez dans des coupes individuelles et mettez au réfrigérateur minimum 3 h."
+   ],
+   "notes": "",
+   "maj": 1798028406654
   }
  ],
  "courses": {
