@@ -1473,6 +1473,109 @@
     "Laissez décongeler au réfrigérateur au moins 6 heures."
    ],
    "notes": ""
+  },
+  {
+   "id": "rmy02zxv4",
+   "titre": "Trois chocolats sur croustillant pralinoise",
+   "cat": "Desserts",
+   "base": 14,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour le biscuit"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "n": "sucre en poudre"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "n": "noisettes en poudre"
+    },
+    {
+     "q": 2,
+     "u": "c. à soupe",
+     "n": "farine"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "n": "beurre fondu"
+    },
+    {
+     "q": 0.5,
+     "u": "c. à café",
+     "n": "levure chimique"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour le croustillant pralinoise"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "chocolat pralinoise"
+    },
+    {
+     "q": 0.75,
+     "u": "paquet",
+     "n": "crêpes dentelles (Gavottes) soit 9 petits papiers dorés (il y en a 12 au total)"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "n": "pralin (c'est de la nougatine concassée finement)"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "# Pour les trois mousses"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "chocolat noir"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "chocolat au lait"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "chocolat blanc"
+    },
+    {
+     "q": 60,
+     "u": "cl",
+     "n": "crème fraîche liquide à 30% de matière grasse"
+    },
+    {
+     "q": 3,
+     "u": "sachet",
+     "n": "Crème fix"
+    }
+   ],
+   "etapes": [
+    "Préparer le biscuit. Casser les œufs et les battre longtemps avec le sucre. Le mélange doit franchement blanchir. Ajouter la farine, la levure, les noisettes en poudre et le beurre fondu, et bien mélanger. Etaler l'appareil sur une plaque couverte de papier sulfurisé graissé sur une épaisseur de 0,5 cm, pas plus. Faire cuire 10 à 15 minutes à 180°C (thermostat 6). Laisser refroidir 10 minutes.",
+    "Préparer le croustillant pralinoise. Faire fondre la pralinoise, laisser tiédir. Ecraser les crêpes en paillettes avec un rouleau à pâtisserie. Ajouter le pralin et les gavottes à la pralinoise fondue. Etaler sur le fond de biscuit en couche fine et réfrigérer 30 minutes (ça doit durcir).",
+    "Confectionner les mousses. Fouetter la crème en chantilly avec le sachet de Crème fix (le sachet n'est pas indispensable sauf pour la mousse au chocolat blanc) pas trop ferme. La réserver au frais. Faire fondre au bain-marie le chocolat noir puis ajouter délicatement 1/3 de la chantilly pour assouplir. Ensuite rajouter toute la chantilly en mélangeant délicatement. Verser cette mousse sur le biscuit, égaliser la surface. Placer au frais pendant la préparation de la mousse au chocolat au lait, puis de celle au chocolat blanc (la Crème fix est indispensable car la mousse au chocolat blanc aura du mal à rester ferme). C'est le même principe que pour la confection de la mousse au chocolat noir. Placer le tout au congélateur 2 heures minimum.",
+    "# Pour finir",
+    "Le jour de la dégustation, démouler en réchauffant légèrement le cadre à l’aide d’un sèche-cheveux. Décorer selon le goût. Pour ma part, j'ai rajouté du glaçage au chocolat (avant de démouler). Voici les ingrédients : 100 g de chocolat noir 70%, 100 g de crème fraîche liquide (10 cl). Casser le chocolat, porter la crème à ébullition. Verser celle-ci sur le chocolat noir cassé. Mélanger jusqu'à obtention d'une texture homogène et lisse. Etaler sur l'entremets après les 2 heures de congélation, bien lisser. Placer au réfrigérateur pendant 1 heure environ pour que le glaçage se solidifie."
+   ],
+   "notes": "",
+   "maj": 1798027245616
   }
  ],
  "courses": {
