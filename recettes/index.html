@@ -13,11 +13,11 @@
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.45 -apple-system,system-ui,sans-serif;background:var(--fond);color:var(--texte);padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
 main{max-width:900px;margin:auto;padding:14px}
-h1{margin:6px 0 12px;font-size:28px}h2{font-size:19px;margin:22px 0 8px}
+h1{margin:6px 0 12px;font-size:28px;overflow-wrap:anywhere}h2{font-size:19px;margin:22px 0 8px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:8px 15px;cursor:pointer}
 button.p{background:var(--accent);border-color:var(--accent);color:#fff}
-input,select,textarea{width:100%;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px}
+input,select,textarea{min-width:0;max-width:100%;width:100%;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px}
 textarea{min-height:130px}
 label{display:block;margin:12px 0 4px;color:var(--gris);font-size:14px}
 .rang{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
@@ -155,7 +155,7 @@ function vFiche(){
   <h1>${esc(r.titre)}</h1>
   <div class="rang"><button onclick="personnes(-1)">−</button><span class="pers">${combien(r,facteur)}</span><button onclick="personnes(1)">+</button>
   <button class="${cuisine?'p':''}" onclick="modeCuisine()">🔆 Mode cuisine</button></div>
-  <div class="carte"><b>Je n'ai que…</b><div class="rang"><select id="di" style="flex:2;width:auto">${r.ing.map((i,k)=>{if(section(i.n))sec=' – '+titreSec(i.n);return i.q==null?'':`<option value="${k}">${esc(i.n)}${i.u?' ('+i.u+')':''}${esc(sec)}</option>`}).join('')}</select><input id="dq" inputmode="decimal" placeholder="quantité" style="flex:1;width:80px"><button onclick="dispo()">Ajuster</button></div></div>
+  <div class="carte"><b>Je n'ai que…</b><div class="rang"><select id="di" style="flex:1 1 100%;width:100%">${r.ing.map((i,k)=>{if(section(i.n))sec=' – '+titreSec(i.n);return i.q==null?'':`<option value="${k}">${esc(i.n)}${i.u?' ('+i.u+')':''}${esc(sec)}</option>`}).join('')}</select><input id="dq" inputmode="decimal" placeholder="quantité" style="flex:1;width:80px;min-width:0"><button onclick="dispo()">Ajuster</button></div></div>
   <h2>Ingrédients</h2>${r.ing.map((i,k)=>section(i.n)?`<h3>${esc(titreSec(i.n))}</h3>`:`<div class="ligne ${coches.has('i'+k)?'fait':''}" onclick="coche(this,'i${k}')"><span>${qte(i,facteur)||'–'}</span><span>${esc(i.n)}</span></div>`).join('')}
   <h2 id="prep">Préparation</h2>${r.etapes.map((e,k)=>section(e)?`<h3 data-k="${k}">${esc(titreSec(e))}</h3>`:`<div data-k="${k}" class="ligne ${coches.has('e'+k)?'fait':''}" onclick="coche(this,'e${k}')"><span style="min-width:24px">${++num}</span><div>${esc(e)}<div class="rang">${durees(e).map(d=>`<button onclick="event.stopPropagation();minuteur(${d.s},${num})">⏱ ${d.t}</button>`).join('')}</div></div></div>`).join('')}
   ${r.notes?`<h2>Notes</h2><p>${esc(r.notes)}</p>`:''}
@@ -250,14 +250,14 @@ function vEdit(){
   <label>Notes</label><textarea id="no" style="min-height:70px">${esc(b.notes)}</textarea>
   <div class="rang"><button class="p" onclick="enregistre()">Enregistrer</button><button onclick="va(brouillon.id?'fiche':'liste')">Annuler</button>${b.id?'<button onclick="supprime()">🗑 Supprimer</button>':''}</div>`;
 }
-const QTE=/^(\d+(?:[.,\/]\d+)?)\s*(kg|gr\.?|g|ml|cl|l|cc|cs|c(?:uill[eè]res?|\.)?\s*à\s*(?:soupe|s\.?|café|c\.?)|càs|càc|pincées?|sachets?|feuilles?)?(?![a-zà-ÿ])\.?\s*(?:de\s+|d['’]\s*)?(.+)$/i;
+const QTE=/^(\d+(?:[.,\/]\d+)?)\s*(kg|gr\.?|g|ml|cl|l|cc|cs|c(?:uill[eè]res?|\.)?\s*à\s*(?:soupe|s\.?|café|c\.?)|c[àa]s|c[àa]c|pincées?|sachets?|feuilles?)?(?![a-zà-ÿ])\.?\s*(?:de\s+|d['’]\s*)?(.+)$/i;
 function lireIng(l){
   l=l.replace(/\s*[,;]$/,'').replace(/^(\d+)\s*[x×]\s*(\d+)/i,(m,a,b)=>a*b).replace(/(soupe|café)\s+(?:rases?|bombées?)\s+/i,'$1 ');
   const pq=l.match(/^(\d+(?:[.,\/]\d+)?)\s+d['’]un\s+paquet\s+(?:de\s+|d['’]\s*)(.+)$/i);if(pq)return{q:nb(pq[1]),u:'paquet',n:pq[2]};
   const m=l.match(QTE);
   if(!m){const p=l.match(/^(une?)\s+(pincée|sachet|feuille)s?\s+(?:de\s+|d['’]\s*)(.+)$/i);return p?{q:1,u:p[2].toLowerCase(),n:p[3]}:{q:null,u:'',n:l}}
   let u=(m[2]||'').toLowerCase().replace(/\.$/,'');
-  if(u==='gr')u='g';else if(u==='cs'||u==='càs'||/à\s*s/.test(u))u='c. à soupe';else if(u==='cc'||u==='càc'||/à\s*c/.test(u))u='c. à café';else u=u.replace(/^(pincée|sachet|feuille)s$/,'$1');
+  if(u==='gr')u='g';else if(u==='cs'||u==='càs'||u==='cas'||/à\s*s/.test(u))u='c. à soupe';else if(u==='cc'||u==='càc'||u==='cac'||/à\s*c/.test(u))u='c. à café';else u=u.replace(/^(pincée|sachet|feuille)s$/,'$1');
   return{q:nb(m[1]),u,n:m[3]};
 }
 function decoupe(texte){
@@ -286,13 +286,18 @@ function decoupe(texte){
   }
   return r;
 }
+const POURN=/\s*[-–(]?\s*pour\s+(\d+)\s*(?:personnes|pers\b\.?)\s*\)?/i;
 function analyse(){
-  const r=decoupe($('#colle').value),g=/g[âa]teau|tarte|b[ûu]che|entremets|cake/i.test(r.titre);
+  const r=decoupe($('#colle').value),tp=r.titre.match(POURN);
+  if(tp){r.base=+tp[1];r.unite='pers.';r.titre=r.titre.replace(POURN,'').trim()}
+  const g=/g[âa]teau|tarte|b[ûu]che|entremets|cake/i.test(r.titre);
   Object.assign(brouillon,{titre:r.titre,base:r.base||(g?1:4),unite:r.unite||(g?'gâteau':'pers.'),ing:r.ing,etapes:r.etapes,cat:g?'Desserts':$('#c').value});vEdit();
 }
 function enregistre(){
   const ing=[...document.querySelectorAll('.ing')].map(d=>({q:nb(d.querySelector('.q').value),u:d.querySelector('.u').value,n:d.querySelector('.n').value.trim()})).filter(i=>i.n);
   const r={...brouillon,id:brouillon.id||'r'+Date.now().toString(36),titre:$('#t').value.trim(),cat:$('#c').value,unite:$('#un').value,base:Math.round(nb($('#b').value)||4)||1,ing,etapes:$('#e').value.split('\n').map(x=>x.trim()).filter(Boolean),notes:$('#no').value.trim(),maj:Date.now()};
+  const tp=r.titre.match(POURN);if(tp){r.base=+tp[1];r.unite='pers.';r.titre=r.titre.replace(POURN,'').trim()}
+  r.ing=r.ing.map(i=>!i.u&&i.q!=null&&/^c[àa][sc]\s/i.test(i.n)?{...i,u:/^c[àa]s/i.test(i.n)?'c. à soupe':'c. à café',n:i.n.replace(/^c[àa][sc]\s+(de\s+|d['’]\s*)?/i,'')}:i);
   if(!r.titre)return alert('Il manque le titre.');
   data.recettes=[...data.recettes.filter(x=>x.id!==r.id),r];
   ouvre(r.id);sauve();
