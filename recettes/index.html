@@ -30,6 +30,10 @@ label{display:block;margin:12px 0 4px;color:var(--gris);font-size:14px}
 .pers{font-size:22px;min-width:90px;text-align:center}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--carte);border-top:1px solid var(--trait);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none}nav button.on{color:var(--accent);font-weight:700}
+#sousmain{position:fixed;top:0;left:0;right:0;z-index:5;max-height:42vh;overflow:auto;background:var(--carte);border-bottom:2px solid var(--accent);box-shadow:0 4px 14px #0003;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px}
+#sousmain header{display:flex;justify-content:space-between;gap:8px;font-weight:700;cursor:pointer}
+#sousmain ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 16px}
+#sousmain li{cursor:pointer;padding:2px 0}#sousmain li b{color:var(--accent)}
 #minuteurs{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 #minuteurs button{box-shadow:0 3px 12px #0004}
 .sonne{animation:s .7s infinite alternate}@keyframes s{to{background:var(--accent);color:#fff}}
@@ -38,6 +42,7 @@ nav button{border:0;background:none}nav button.on{color:var(--accent);font-weigh
 </head>
 <body>
 <main id="vue"></main>
+<div id="sousmain" hidden></div>
 <div id="minuteurs"></div>
 <nav id="nav"></nav>
 <script>
@@ -128,6 +133,7 @@ function va(v){vue=v;scrollTo(0,0);affiche()}
 function affiche(){
   const r=vue==='fiche'&&rec(courant);couleurFond(r?PASTEL[r.cat]||'':lire('fond',''));
   ({liste:vListe,fiche:vFiche,edit:vEdit,courses:vCourses,reglages:vReglages})[vue]();
+  repere();
   $('#nav').innerHTML=[['liste','📖 Recettes'],['edit','➕ Ajouter'],['courses','🛒 Courses'],['reglages','⚙️ Réglages']].map(([v,t])=>`<button class="${vue===v?'on':''}" onclick="${v==='edit'?'nouvelle()':`va('${v}')`}">${t}</button>`).join('');
 }
 const sansAccent=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -151,7 +157,7 @@ function vFiche(){
   <button class="${cuisine?'p':''}" onclick="modeCuisine()">🔆 Mode cuisine</button></div>
   <div class="carte"><b>Je n'ai que…</b><div class="rang"><select id="di" style="flex:2;width:auto">${r.ing.map((i,k)=>{if(section(i.n))sec=' – '+titreSec(i.n);return i.q==null?'':`<option value="${k}">${esc(i.n)}${i.u?' ('+i.u+')':''}${esc(sec)}</option>`}).join('')}</select><input id="dq" inputmode="decimal" placeholder="quantité" style="flex:1;width:80px"><button onclick="dispo()">Ajuster</button></div></div>
   <h2>Ingrédients</h2>${r.ing.map((i,k)=>section(i.n)?`<h3>${esc(titreSec(i.n))}</h3>`:`<div class="ligne ${coches.has('i'+k)?'fait':''}" onclick="coche(this,'i${k}')"><span>${qte(i,facteur)||'–'}</span><span>${esc(i.n)}</span></div>`).join('')}
-  <h2>Préparation</h2>${r.etapes.map((e,k)=>section(e)?`<h3>${esc(titreSec(e))}</h3>`:`<div class="ligne ${coches.has('e'+k)?'fait':''}" onclick="coche(this,'e${k}')"><span style="min-width:24px">${++num}</span><div>${esc(e)}<div class="rang">${durees(e).map(d=>`<button onclick="event.stopPropagation();minuteur(${d.s},${num})">⏱ ${d.t}</button>`).join('')}</div></div></div>`).join('')}
+  <h2 id="prep">Préparation</h2>${r.etapes.map((e,k)=>section(e)?`<h3 data-k="${k}">${esc(titreSec(e))}</h3>`:`<div data-k="${k}" class="ligne ${coches.has('e'+k)?'fait':''}" onclick="coche(this,'e${k}')"><span style="min-width:24px">${++num}</span><div>${esc(e)}<div class="rang">${durees(e).map(d=>`<button onclick="event.stopPropagation();minuteur(${d.s},${num})">⏱ ${d.t}</button>`).join('')}</div></div></div>`).join('')}
   ${r.notes?`<h2>Notes</h2><p>${esc(r.notes)}</p>`:''}
   <div class="rang"><button class="p" onclick="auxCourses()">🛒 Ajouter aux courses</button></div>`;
 }
@@ -166,6 +172,49 @@ async function modeCuisine(){
   affiche();
 }
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){if(cuisine)try{verrou=await navigator.wakeLock.request('screen')}catch(e){}if(lire('jeton',''))synchro()}});
+
+/* ---------- ingrédients de la partie en cours ---------- */
+let replie=false;
+const net=t=>sansAccent(titreSec(t)).replace(/œ/g,'oe').replace(/’/g,"'").replace(/\([^)]*\)/g,'').replace(/^(pour )?(preparer )?(le |la |les |l')?/,'').replace(/\s*:$/,'').trim();
+function cite(nom,texte){
+  const m=net(nom).split(/\s+/).filter(x=>x.length>2);if(!m.length)return false;
+  const mot=x=>x.replace(/[sx]$/,'');
+  if(/^chocolat/.test(m[0])){const q=net(nom).match(/^chocolat (au lait|noir|blanc|pralinoise)/);return texte.includes(q?q[0]:'chocolat')}
+  const tete=/^(jaune|blanc|sachet|paquet|gousse|tranche|feuille|cube|verre)/.test(m[0])&&m[1]?m[m[1]==="d'oeufs"?0:1]:m[0];
+  return new RegExp('(^|[^a-z])'+mot(tete).replace(/[^a-z']/g,'')+'[sx]?($|[^a-z])').test(texte);
+}
+function partie(r,k){
+  const E=r.etapes;let d=k;while(d>=0&&!section(E[d]))d--;
+  let titre='',textes=[E[k]];
+  if(d>=0){titre=titreSec(E[d]);textes=[];for(let j=d+1;j<E.length&&!section(E[j]);j++)textes.push(E[j])}
+  const groupes=[];let g=null;
+  r.ing.forEach((i,n)=>{if(section(i.n)){g={nom:titreSec(i.n),l:[]};groupes.push(g)}else{if(!g){g={nom:'',l:[]};groupes.push(g)}g.l.push(n)}});
+  const nommes=groupes.filter(x=>x.nom),but=net(titre||E[k]);
+  const exacts=nommes.filter(x=>{const n=net(x.nom);return titre?but===n||(but.startsWith(n)&&but.length-n.length<=8)||but===n+'s':but.startsWith(n)})
+    .sort((a,b)=>net(b.nom).length-net(a.nom).length);
+  if(exacts.length)return{titre:titre||exacts[0].nom,l:exacts[0].l};
+  const texte=net(textes.join(' '));
+  // les ingrédients d'un groupe qui a sa propre partie (ex. Glaçage) ne sont pas proposés ailleurs
+  const parties=E.filter(section).map(net),pris=new Set(nommes.filter(x=>parties.includes(net(x.nom))).flatMap(x=>x.l));
+  const l=r.ing.map((i,n)=>n).filter(n=>!section(r.ing[n].n)&&!pris.has(n)&&cite(r.ing[n].n,texte));
+  const tout=r.ing.map((i,n)=>n).filter(n=>!section(r.ing[n].n));
+  return{titre:titre||(l.length?'Pour cette étape':'Ingrédients'),l:l.length?l:(d>=0?[]:tout)};
+}
+function repere(){
+  const p=$('#sousmain'),r=vue==='fiche'&&rec(courant),h=$('#prep');
+  if(!r||!h||h.getBoundingClientRect().top>innerHeight*.45){p.hidden=true;return}
+  let k=null;
+  for(const el of document.querySelectorAll('#vue [data-k]')){if(k===null||el.getBoundingClientRect().top<innerHeight*.6)k=+el.dataset.k;else break}
+  if(k===null){p.hidden=true;return}
+  if(section(r.etapes[k]))k=Math.min(k+1,r.etapes.length-1);
+  const x=partie(r,k);
+  if(!x.l.length){p.hidden=true;return}
+  const html=`<header onclick="replie=!replie;repere()"><span>${esc(x.titre)}</span><span>${replie?'▾':'▴'}</span></header>`+(replie?'':`<ul>${x.l.map(n=>`<li class="${coches.has('i'+n)?'fait':''}" onclick="cocheIng(${n})"><b>${qte(r.ing[n],facteur)}</b> ${esc(r.ing[n].n)}</li>`).join('')}</ul>`);
+  if(p.dernier!==html){p.innerHTML=html;p.dernier=html;p.scrollTop=0}
+  p.hidden=false;
+}
+function cocheIng(n){const k='i'+n;coches.has(k)?coches.delete(k):coches.add(k);affiche()}
+addEventListener('scroll',repere,{passive:true});addEventListener('resize',repere);
 
 /* ---------- minuteurs ---------- */
 let mins=lire('minuteurs',[]),audio;
