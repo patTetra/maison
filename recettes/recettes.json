@@ -1872,6 +1872,64 @@
    ],
    "notes": "",
    "maj": 1798028343603
+  },
+  {
+   "id": "rmy03nzmo",
+   "titre": "Œufs au lait",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "# Les ingrédients"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "n": "lait"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "sucre blanc"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "n": "ou 2 sachets de sucre vanillé"
+    },
+    {
+     "q": 2,
+     "u": "c. à café",
+     "n": "arôme vanille"
+    },
+    {
+     "q": 6,
+     "u": "",
+     "n": "oeufs"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "La préparation"
+    }
+   ],
+   "etapes": [
+    "Faites bouillir le lait avec le sucre, le sucre vanillé et la vanille. Puis vous le retirez du feu et vous le laissez refroidir un peu (juste le temps de préparer les oeufs).",
+    "Fouettez les œufs entiers, pour les faire mousser un peu",
+    "Puis ajoutez progressivement le lait aux œufs EN REMUANT SANS ARRÊT SINON VOS ŒUFS VONT ETRE SAISIS ET FAIRE DES GRUMEAUX.",
+    "Ensuite vous placez ces œufs au lait dans votre plat (moi j'utilise un plat en pyrex) que vous placez lui même dans un plat plus grand pour pouvoir cuire vos œufs au bain marie.",
+    "La cuisson",
+    "Vous placez ce double plat au four et vous ajoutez de l'eau bouillante dans le plat du dessous pour cuire les œufs au bain marie.",
+    "Enfin vous pouvez démarrer votre four.",
+    "20 minutes à 120°C dans un four froid puis",
+    "20 minutes à 180°C",
+    "Quand la cuisson est terminée je vous conseille d'ouvrir en grand le four et de laisser les plats à leur place."
+   ],
+   "notes": "",
+   "maj": 1798028367648
   }
  ],
  "courses": {
