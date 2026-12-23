@@ -1813,6 +1813,65 @@
    ],
    "notes": "",
    "maj": 1798028314416
+  },
+  {
+   "id": "rmy03nh2r",
+   "titre": "Pâte à choux au Companion",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 150,
+     "u": "g",
+     "n": "eau"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "beurre mou"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "sel"
+    },
+    {
+     "q": 10,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 2,
+     "u": "sachet",
+     "n": "sucre vanillé"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "n": "farine"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "oeufs"
+    }
+   ],
+   "etapes": [
+    "Dans votre bol, muni du couteau pétrir concasser, ajoutez l'eau, le beurre, le sel, le sucre et lancez vitesse 3 à 100° pendant 5 min",
+    "Ajoutez la farine et lancez vitesse 6 pendant 20 sec",
+    "Otez le bol du socle et le couvercle du bol et laissez refroidir environ 10 à 15 min votre pâte",
+    "Préchauffez votre four à 180°",
+    "Replacez le bol et le couvercle sans le bouchon",
+    "Lancez le robot vitesse 7 et ajoutez les oeufs un par un par le bouchon, en attendant bien que chaque oeuf soit bien incorporé (15 sec) et laissez tourner votre robot pendant 30 sec. (Toute cette étape prend environ 1 min 15)",
+    "En résumé : 1 œuf, attendre 15 secondes, 1 œuf, attendre 15 seconde, 1 œuf, attendre 30 secondes",
+    "Mettez la pâte dans une poche à douille et faîtes des boules de la grosseur d'un abricot (cette pâte gonfle beaucoup à la cuisson) sur une feuille silicone",
+    "Enfournez 15 minutes",
+    "Etape importante pour éviter que les choux ne retombent :",
+    "Eteignez votre four et laissez refroidir vos choux dans le four avec la porte entre-ouverte (j'utilise une cuillère en bois ou un bouchon de liège pour laisser entre ouverte la porte)"
+   ],
+   "notes": "",
+   "maj": 1798028343603
   }
  ],
  "courses": {
