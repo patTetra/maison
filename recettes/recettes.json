@@ -2051,6 +2051,57 @@
    ],
    "notes": "",
    "maj": 1798028522038
+  },
+  {
+   "id": "rmy03t7g5",
+   "titre": "Lait de poule",
+   "cat": "Desserts",
+   "base": 1,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 2,
+     "u": "",
+     "n": "jaunes d’œufs"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "n": "sucre ou sucré vanillé"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "n": "lait"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "n": "crème liquide soit 5 cl"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "cannelle"
+    },
+    {
+     "q": 1,
+     "u": "pincée",
+     "n": "muscade"
+    },
+    {
+     "q": 1.5,
+     "u": "c. à soupe",
+     "n": "rhum"
+    }
+   ],
+   "etapes": [
+    "Mettre deux œufs seulement les jaunes et 40 g de sucre en poudre dans le Thermomix mélanger trois minutes vitesse quatre",
+    "Ajouter 200 g de lait demi écrémé 50 g de crème fraîche liquide une pincée de cannelle en poudre une pincée de noix de muscade moulu et une cuillère à soupe de rhum ambré dans le Thermomix chauffer huit minutes 80° vitesse trois",
+    "Servir immédiatement chaud ou froid"
+   ],
+   "notes": "",
+   "maj": 1798028611061
   }
  ],
  "courses": {
