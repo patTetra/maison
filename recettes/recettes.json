@@ -2670,6 +2670,46 @@
    ],
    "notes": "",
    "maj": 1798029950470
+  },
+  {
+   "id": "rmy04o8ld",
+   "titre": "Recette de la petite vanillette",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 1,
+     "u": "l",
+     "n": "lait"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Quatre œuf"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "n": "+ Une cuillère à soupe bombé de maïzena"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Deux cuillères à soupe de vanille liquide"
+    }
+   ],
+   "etapes": [
+    "Dans le bol muni du batteur, versez Tous les ingrédients. Lancer le programme crème dessert vitesse six à 90° pendant 15 minutes",
+    "verser dans des ramequins individuels ou dans un plat de service et réservez au frais au moins quatre heures il faut bien compter six heures."
+   ],
+   "notes": "",
+   "maj": 1798030058881
   }
  ],
  "courses": {
