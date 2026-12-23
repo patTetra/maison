@@ -1576,6 +1576,108 @@
     "Au moment de servir, faites fondre le beurre dans la sauce, puis délayez avec la crème fraîche."
    ],
    "notes": "La réduction peut se préparer un peu à l'avance, pendant la cuisson du poisson par exemple."
+  },
+  {
+   "id": "rmy03jzwr",
+   "titre": "Tagliatelles aux cèpes et au foie gras",
+   "cat": "Plats",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": null,
+     "u": "",
+     "n": "Une recette de tagliatelles avec des cèpes et des éclats de foie gras : très simple à faire, y compris avec des ingrédients surgelés."
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Type de plat Plat principal"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Cuisine de Fetes, de Noël"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Temps de préparation 30 minutes minutes"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Temps de cuisson 20 minutes minutes"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Temps total 50 minutes minutes"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Portions 4 personnes"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "Auteur Turbigo Gourmandises"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "n": "tagliatelles aux oeufs"
+    },
+    {
+     "q": 500,
+     "u": "g",
+     "n": "cèpes frais ou surgelés"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "n": "foie gras de canard cru"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "gousses d'ail"
+    },
+    {
+     "q": 10,
+     "u": "",
+     "n": "brins de persil frais"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "n": "cuillerées à soupe d'huile d'olive"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "sel"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "poivre du moulin"
+    }
+   ],
+   "etapes": [
+    "Faites chauffer l'huile dans une poêle et faites revenir les cèpes à feu vif 5 minutes en remuant.",
+    "Ajoutez l'ail haché, le persil ciselé et mélangez.",
+    "Salez, poivrez et réservez.",
+    "Mettez l'eau à chauffer, salez-la et faites cuire les pâtes le temps indiqué sur l'emballage.",
+    "Pendant ce temps, faites chauffer une deuxième poêle anti-adhésive, sans matière grasse.",
+    "Quand elle est bien chaude, ajoutez le foie gras cru coupé en morceaux.",
+    "Remuez 2 minutes et retirez du feu.",
+    "Égouttez les pâtes, vers dans la poêle avec les cèpes et faites chauffer 2 minutes en mélangeant.",
+    "Versez dans un plat creux, ajoutez les morceaux de foie gras et servez bien chaud."
+   ],
+   "notes": "",
+   "maj": 1798028181387
   }
  ],
  "courses": {
