@@ -1725,36 +1725,17 @@
      "q": 100,
      "u": "g",
      "n": "noix de pécan"
-    },
-    {
-     "q": null,
-     "u": "",
-     "n": "Faire préchauffer le four"
-    },
-    {
-     "q": null,
-     "u": "",
-     "n": "Faire fondre le chocodat et le beurre"
-    },
-    {
-     "q": null,
-     "u": "",
-     "n": "Blanchir les œufs avec le sucre"
-    },
-    {
-     "q": null,
-     "u": "",
-     "n": "Ajoutez farine, sucre vanillé et le chocolat"
-    },
-    {
-     "q": 180,
-     "u": "",
-     "n": "C pendant 15 min."
     }
    ],
-   "etapes": [],
+   "etapes": [
+    "Faire préchauffer le four",
+    "Faire fondre le chocodat et le beurre",
+    "Blanchir les œufs avec le sucre",
+    "Ajoutez farine, sucre vanillé et le chocolat",
+    "180 C pendant 15 min."
+   ],
    "notes": "",
-   "maj": 1798028242476
+   "maj": 1798028268243
   }
  ],
  "courses": {
