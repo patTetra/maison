@@ -2102,6 +2102,53 @@
    ],
    "notes": "",
    "maj": 1798028611061
+  },
+  {
+   "id": "rmy03ud9e",
+   "titre": "Mousse au citron et au mascarpone",
+   "cat": "Desserts",
+   "base": 4,
+   "unite": "pers.",
+   "ing": [
+    {
+     "q": 2,
+     "u": "",
+     "n": "œufs"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "n": "sucre"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "n": "mascarpone"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "n": "citrons"
+    },
+    {
+     "q": null,
+     "u": "",
+     "n": "quelques biscuits à la cuillère ou amaretti (facultatif)"
+    }
+   ],
+   "etapes": [
+    "Séparer les blancs des jaunes d’œufs.",
+    "Dans un saladier, fouetter les jaunes d’œufs avec le sucre. Ajouter le mascarpone et mélanger.",
+    "Prélever les zestes d’un citron, en ajouter la moitié à la préparation précédente. Réserver l’autre moitié.",
+    "Presser les citrons et ajouter aussi les jus. Bien mélanger.",
+    "Monter les blancs d’œufs en neige ferme.",
+    "Les ajouter délicatement au mascarpone et mélanger jusqu’à obtenir une mousse homogène.",
+    "Verser la mousse dans les verrines (en alternant avec les biscuits à la cuillère).",
+    "Ajouter quelques zestes de citron pour la décoration.",
+    "Réserver au frais durant 2 heures minimum et savourer bien frais."
+   ],
+   "notes": "",
+   "maj": 1798028665250
   }
  ],
  "courses": {
