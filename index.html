@@ -864,7 +864,7 @@ button.power{color:inherit;font:inherit;text-align:left}
     var changed = [];
     all.forEach(function (o) {
       if (want[o.entity_id]) {
-        HA.store[o.entity_id] = { state: o.state, attributes: o.attributes || {} };
+        HA.store[o.entity_id] = { state: o.state, attributes: o.attributes || {}, lu: Date.parse(o.last_updated || o.last_changed || '') / 1000 || 0 };
         changed.push(o.entity_id);
       }
     });
