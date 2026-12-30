@@ -1,7 +1,13 @@
 {
-  "stock": 31,
-  "updated": "2026-12-30T22:00:21.801Z",
+  "stock": 6,
+  "updated": "2026-12-30T22:03:11.033Z",
   "historique": [
+    {
+      "date": "2026-12-30T22:03:11.033Z",
+      "delta": -25,
+      "stock": 6,
+      "type": "correction"
+    },
     {
       "date": "2026-12-30T22:00:21.801Z",
       "delta": -1,
