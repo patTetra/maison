@@ -16,6 +16,8 @@ main{max-width:900px;margin:auto;padding:14px}
 h1{margin:6px 0 12px;font-size:28px;overflow-wrap:anywhere}h2{font-size:19px;margin:22px 0 8px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:8px 15px;cursor:pointer}
+a.cl{display:inline-flex;align-items:center;gap:7px;background:#d97757;color:#fff;border-radius:22px;padding:8px 16px;text-decoration:none;font-weight:600}
+a.cl img{width:20px;height:20px}
 button.p{background:var(--accent);border-color:var(--accent);color:#fff}
 input,select,textarea{min-width:0;max-width:100%;width:100%;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px}
 textarea{min-height:130px}
@@ -154,13 +156,28 @@ function vFiche(){
   $('#vue').innerHTML=`<div class="rang"><button onclick="va('liste')">← Retour</button><button onclick="favori()">${r.fav?'★ Favori':'☆ Favori'}</button><button onclick="modifie()">✏️ Modifier</button></div>
   <h1>${esc(r.titre)}</h1>
   <div class="rang"><button onclick="personnes(-1)">−</button><span class="pers">${combien(r,facteur)}</span><button onclick="personnes(1)">+</button>
-  <button class="${cuisine?'p':''}" onclick="modeCuisine()">🔆 Mode cuisine</button></div>
+  <button class="${cuisine?'p':''}" onclick="modeCuisine()">🔆 Mode cuisine</button>
+  <a class="cl" id="cl" target="_blank" rel="noopener" href="${lienClaude(r)}" onclick="copieClaude()"><img src="claude.png" alt="" onerror="this.replaceWith('🎙️')"> Claude</a></div>
   <div class="carte"><b>Je n'ai que…</b><div class="rang"><select id="di" style="flex:1 1 100%;width:100%">${r.ing.map((i,k)=>{if(section(i.n))sec=' – '+titreSec(i.n);return i.q==null?'':`<option value="${k}">${esc(i.n)}${i.u?' ('+i.u+')':''}${esc(sec)}</option>`}).join('')}</select><input id="dq" inputmode="decimal" placeholder="quantité" style="flex:1;width:80px;min-width:0"><button onclick="dispo()">Ajuster</button></div></div>
   <h2>Ingrédients</h2>${r.ing.map((i,k)=>section(i.n)?`<h3>${esc(titreSec(i.n))}</h3>`:`<div class="ligne ${coches.has('i'+k)?'fait':''}" onclick="coche(this,'i${k}')"><span>${qte(i,facteur)||'–'}</span><span>${esc(i.n)}</span></div>`).join('')}
   <h2 id="prep">Préparation</h2>${r.etapes.map((e,k)=>section(e)?`<h3 data-k="${k}">${esc(titreSec(e))}</h3>`:`<div data-k="${k}" class="ligne ${coches.has('e'+k)?'fait':''}" onclick="coche(this,'e${k}')"><span style="min-width:24px">${++num}</span><div>${esc(e)}<div class="rang">${durees(e).map(d=>`<button onclick="event.stopPropagation();minuteur(${d.s},${num})">⏱ ${d.t}</button>`).join('')}</div></div></div>`).join('')}
   ${r.notes?`<h2>Notes</h2><p>${esc(r.notes)}</p>`:''}
   <div class="rang"><button class="p" onclick="auxCourses()">🛒 Ajouter aux courses</button></div>`;
 }
+function texteClaude(r){
+  let n=0;
+  return `Je cuisine cette recette et je vais te parler à voix haute. Guide-moi étape par étape, avec des réponses courtes, et donne-moi les quantités au moment où j'en ai besoin. Commence par me demander où j'en suis.
+
+${r.titre} (${combien(r,facteur)})
+
+Ingrédients :
+${r.ing.map(i=>section(i.n)?titreSec(i.n)+' :':'- '+[qte(i,facteur),i.n].filter(Boolean).join(' ')).join('\n')}
+
+Préparation :
+${r.etapes.map((e,k)=>section(e)?titreSec(e)+' :':`${++n}. ${e}${coches.has('e'+k)?' (déjà fait)':''}`).join('\n')}${r.notes?'\n\nNotes : '+r.notes:''}`;
+}
+const lienClaude=r=>'https://claude.ai/new?q='+encodeURIComponent(texteClaude(r));
+function copieClaude(){const r=rec(courant);$('#cl').href=lienClaude(r);try{navigator.clipboard.writeText(texteClaude(r)).catch(()=>{})}catch(e){}}
 function personnes(d){const p=Math.max(1,Math.round(rec(courant).base*facteur)+d);facteur=p/rec(courant).base;affiche()}
 function dispo(){const i=rec(courant).ing[$('#di').value],v=nb($('#dq').value);if(i&&v){facteur=v/i.q;affiche()}}
 function coche(el,k){coches.has(k)?coches.delete(k):coches.add(k);el.classList.toggle('fait')}
