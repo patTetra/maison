@@ -2919,10 +2919,10 @@ button.power{color:inherit;font:inherit;text-align:left}
     return HA.isOn(E.jourNuit) === !!M.cfg.jourQuandActive;
   }
 
-  // Tous les objets suivis qui sont « indisponibles » dans HA (hors télé, souvent hors tension)
+  // Tous les objets suivis qui sont « indisponibles » dans HA (hors télé et Seestar, souvent hors tension)
   function offlineAll() {
     return M.ALL_ENTITIES.filter(function (e) {
-      return e !== E.tv && HA.s(e) === 'unavailable';
+      return e !== E.tv && !/seestar/.test(e) && HA.s(e) === 'unavailable';
     }).map(function (e) { return { id: e, name: HA.a(e, 'friendly_name') || e, snoozed: M.snoozed(e) }; });
   }
 
